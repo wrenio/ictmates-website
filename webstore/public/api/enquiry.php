@@ -34,14 +34,20 @@ function process_enquiry(array $server, string $raw, callable $verify, callable 
         $fields[$key] = trim($value);
     }
     if ($fields['website'] !== '') return enquiry_result(400, 'Unable to accept this enquiry.');
-    foreach (['name', 'business', 'city', 'phone'] as $key) {
+    foreach (['name', 'business', 'city'] as $key) {
         if ($fields[$key] === '') return enquiry_result(400, 'Please complete the required fields.');
     }
-    if (!preg_match('/^[+0-9() .-]{7,40}$/', $fields['phone']) ||
+    $kind = $fields['kind'];
+    if ($kind === 'store' && $fields['phone'] === '') {
+        return enquiry_result(400, 'Please complete the required fields.');
+    }
+    if ($kind === 'partner' && $fields['email'] === '') {
+        return enquiry_result(400, 'Please enter a reply email address.');
+    }
+    if (($fields['phone'] !== '' && !preg_match('/^[+0-9() .-]{7,40}$/', $fields['phone'])) ||
         ($fields['email'] !== '' && !filter_var($fields['email'], FILTER_VALIDATE_EMAIL))) {
         return enquiry_result(400, 'Please check your phone number and email address.');
     }
-    $kind = $fields['kind'];
     $plans = ['undecided' => 'Help me choose', 'monthly' => 'Monthly — Rs. 3,000/month', 'annual' => 'Annual — Rs. 30,000/year'];
     if (!in_array($kind, ['store', 'partner'], true) ||
         ($kind === 'store' && !isset($plans[$fields['plan']])) ||
@@ -60,7 +66,8 @@ function process_enquiry(array $server, string $raw, callable $verify, callable 
     if ($reservation === 'duplicate') return enquiry_result(400, 'This verification has already been used. Please verify again.');
     if ($reservation !== 'ok') return enquiry_result(429, 'Please try again later or contact us on WhatsApp.');
     $subject = $kind === 'store' ? 'Webstore.pk webshop enquiry' : 'Webstore.pk partner enquiry — ' . ucfirst($fields['partner_type']);
-    $body = $subject . "\n\nName: {$fields['name']}\nBusiness / creator: {$fields['business']}\nCity: {$fields['city']}\nPhone: {$fields['phone']}\n";
+    $body = $subject . "\n\nName: {$fields['name']}\nBusiness / creator: {$fields['business']}\nCity: {$fields['city']}\n";
+    if ($fields['phone'] !== '') $body .= "Phone: {$fields['phone']}\n";
     if ($fields['email'] !== '') $body .= "Email: {$fields['email']}\n";
     $body .= $kind === 'store' ? 'Plan preference: ' . $plans[$fields['plan']] : 'Partner type: ' . ucfirst($fields['partner_type']);
     if ($fields['message'] !== '') $body .= "\n\n" . $fields['message'];

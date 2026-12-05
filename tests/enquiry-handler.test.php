@@ -16,7 +16,7 @@ $run = fn($data, $headers = null, $verification = null, $quota = null) => proces
 check($run($valid)[0] === 200 && count($sent) === 1, 'Valid enquiry accepted');
 check($sent[0][2] === '' && str_contains($sent[0][1], 'Rs. 30,000/year'), 'Optional email and selected plan preserved');
 $sent = [];
-foreach ([['token' => ''], ['token' => 'invalid'], ['website' => 'spam'], ['name' => ' '], ['phone' => 'bad'],
+foreach ([['token' => ''], ['token' => 'invalid'], ['website' => 'spam'], ['name' => ' '], ['phone' => ''], ['phone' => 'bad'],
     ['email' => "a@example.com\r\nBcc: victim@example.com"], ['name' => ['array']], ['message' => str_repeat('x', 2001)],
     ['kind' => 'unknown'], ['plan' => 'arbitrary'], ['kind' => 'partner', 'partner_type' => 'unknown']] as $change) {
     check($run(array_replace($valid, $change))[0] === 400, 'Invalid enquiry rejected: ' . json_encode($change));
@@ -37,9 +37,17 @@ $singleUse = function () use (&$used) {
 };
 check($run($valid, null, $singleUse)[0] === 200, 'First validation accepted');
 check($run($valid, null, $singleUse)[0] === 400 && count($sent) === 1, 'Provider rejection of reused token prevents second email');
-$partner = array_replace($valid, ['kind' => 'partner', 'partner_type' => 'affiliate', 'email' => 'visitor@example.com']);
-check($run($partner, null, fn() => ['success' => true, 'hostname' => 'www.webstore.pk', 'action' => 'partner'])[0] === 200, 'Partner route accepted');
+$partner = array_replace($valid, ['kind' => 'partner', 'partner_type' => 'affiliate', 'email' => 'visitor@example.com', 'phone' => '']);
+$verifyPartner = fn() => ['success' => true, 'hostname' => 'www.webstore.pk', 'action' => 'partner'];
+check($run($partner, null, $verifyPartner)[0] === 200, 'Partner email accepted without a phone number');
 check($sent[1][2] === 'visitor@example.com' && str_contains($sent[1][0], 'Affiliate'), 'Partner role and Reply-To preserved');
+check(!str_contains($sent[1][1], 'Phone:'), 'Blank phone omitted from the partner email');
+$sentBeforeInvalidPartner = count($sent);
+foreach ([['email' => '', 'phone' => $valid['phone']], ['email' => 'bad'], ['phone' => 'bad']] as $change) {
+    check($run(array_replace($partner, $change), null, $verifyPartner)[0] === 400, 'Invalid partner contact details rejected');
+}
+check(count($sent) === $sentBeforeInvalidPartner, 'Invalid partner contact details never reach SMTP');
+check($run(array_replace($partner, ['phone' => $valid['phone']]), null, $verifyPartner)[0] === 200, 'Partner email accepts a valid optional phone');
 $quotaFile = tempnam(sys_get_temp_dir(), 'webstore-quota-');
 try {
     check($run($valid, null, null, fn($token) => reserve_enquiry_quota($quotaFile, $token))[0] === 200, 'First server reservation accepted');

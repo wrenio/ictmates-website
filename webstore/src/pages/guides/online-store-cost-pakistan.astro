@@ -1,0 +1,82 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-store-cost-pakistan/';
+const title = 'How Much Does an Online Store Cost in Pakistan?';
+const description = 'Budget for your first year of selling online in Pakistan. Compare WebStore.pk, Shopify and WooCommerce and calculate setup, payments and delivery costs in PKR.';
+const published = '2026-12-11';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="guide-article wrap">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How much does an online store cost in Pakistan?</h1>
+      <p class="guide-byline">By ICT Mates · <time datetime={published}>11 December 2026</time></p>
+      <p class="intro">For a managed store, WebStore.pk is PKR 30,000 a year, or PKR 36,000 over 12 monthly payments. Both include hosting, support and a store subdomain. With the optional PKR 4,200 two-year domain registration, first-year cash outlay on the annual plan starts at <strong>PKR 34,200</strong> before setup, payment and delivery costs.</p>
+      <a class="button" href="/guides/online-store-cost-calculator/">Calculate your first-year cost <span aria-hidden="true">↗︎</span></a>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#platforms">Platform costs</a>
+      <a href="#budget">What to budget for</a>
+      <a href="#example">Example budget</a>
+      <a href="#quotes">Questions to ask</a>
+    </nav>
+
+    <section class="guide-section" id="platforms">
+      <h2>Compare the cost of three store setups</h2>
+      <p>Start by deciding who will manage the hosting, updates and support. Then compare what each option would cost with the same domain, tools and order volume.</p>
+      <dl class="guide-platforms">
+        <div><dt>WebStore.pk</dt><dd><strong>PKR 30,000 paid annually or PKR 3,000 paid monthly.</strong> Includes a managed store, hosting, support from ICT Mates and a WebStore.pk subdomain. Custom setup, domain registration and third-party fees can cost extra. See the <a href="/#pricing">WebStore.pk plans</a>.</dd></div>
+        <div><dt>Shopify Basic</dt><dd><strong>USD 228 paid annually or USD 25 paid monthly</strong> on the Pakistan pricing page when checked on 11 December 2026. Convert the charge using your bank’s rate and include any conversion charges, paid apps and applicable platform or payment fees. Check <a href="https://www.shopify.com/pk/pricing">Shopify Pakistan pricing</a>.</dd></div>
+        <div><dt>WooCommerce</dt><dd><strong>The core WordPress plugin is free.</strong> Budget for hosting, a domain, any paid extensions and whoever will handle maintenance. Ask for the host’s renewal price as well as the introductory offer. See <a href="https://woocommerce.com/pricing/">WooCommerce pricing guidance</a>.</dd></div>
+      </dl>
+      <p><a class="text-link" href="/why-wrenio/">See the full webshop comparison <span aria-hidden="true">↗︎</span></a></p>
+    </section>
+
+    <section class="guide-section" id="budget">
+      <h2>What belongs in your first-year budget?</h2>
+      <ul class="guide-checklist">
+        <li><strong>Store and hosting.</strong> Use the full amount due in year one. Add hosting separately when your platform quote excludes it.</li>
+        <li><strong>Domain and setup.</strong> Count the amount paid upfront for registration, design, catalogue setup or migration. For example, PKNIC bills local .pk registrations in two-year periods, so use the full bill in a first-year cash budget. <a href="https://www.pknic.net.pk/">See PKNIC’s domain guidance</a>.</li>
+        <li><strong>Apps and maintenance.</strong> Include paid themes or extensions, ongoing technical help and any other fixed costs needed to run the shop. Check which fees recur.</li>
+        <li><strong>Online payments and cash on delivery (COD).</strong> Ask for the percentage, fixed payment charges and payout schedule. Include COD collection fees once, even when your courier bundles them with delivery.</li>
+        <li><strong>Delivery and returns.</strong> Start with the number of parcels you dispatch, including failed deliveries. Use the delivery cost your business pays after any amount collected from customers. Add the extra return charge where your courier bills one.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" id="example">
+      <h2>A worked example in PKR</h2>
+      <p>Suppose you take WebStore.pk’s annual plan, register a domain upfront and have no separate setup or maintenance costs. You dispatch 20 parcels a month at an average net delivery cost of PKR 180 each. Assume 10% incur an additional PKR 120 return charge, and you process PKR 20,000 a month in online payments at 2%.</p>
+      <dl class="guide-example">
+        <div><dt>Annual subscription and domain</dt><dd>PKR 34,200</dd></div>
+        <div><dt>Delivery and extra return charges</dt><dd>PKR 46,080</dd></div>
+        <div><dt>Online payment percentage fees</dt><dd>PKR 4,800</dd></div>
+        <div><dt>Estimated first year</dt><dd>PKR 85,080</dd></div>
+      </dl>
+      <p>The delivery, return and payment figures are illustrative. This works out to PKR 7,090 a month on average, with the subscription and domain paid upfront. Add any separate collection fees or other costs that apply to your business.</p>
+    </section>
+
+    <section class="guide-section" id="quotes">
+      <h2>What should you ask before choosing a plan?</h2>
+      <ol class="guide-checklist">
+        <li>What will I pay today, during the first year and at renewal?</li>
+        <li>Who looks after hosting, updates and support, and what work is billed separately?</li>
+        <li>What will I pay per dispatched parcel, returned parcel and collected payment?</li>
+      </ol>
+      <p>Try your expected order volume and a busier month in the calculator. Its estimate covers the costs you enter. Budget separately for inventory, advertising, staff and any taxes that apply to your business.</p>
+      <a class="button" href="/guides/online-store-cost-calculator/">Open the PKR calculator <span aria-hidden="true">↗︎</span></a>
+    </section>
+  </article>
+</GuidesLayout>

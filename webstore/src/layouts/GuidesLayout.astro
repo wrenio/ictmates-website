@@ -1,0 +1,69 @@
+---
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import SocialShareMeta from '../components/SocialShareMeta.astro';
+import '../styles/global.css';
+import '../styles/webstore.css';
+import '../styles/guides.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  article?: Record<string, unknown>;
+}
+
+const { title, description, path, article } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const pageTitle = `${title} | WebStore.pk`;
+const isIndex = path === '/guides/';
+---
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <GoogleTagManager />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#101b8e" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <SocialShareMeta />
+    {article && <script type="application/ld+json" set:html={JSON.stringify(article).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header wrap">
+        <a class="logo" href="/" aria-label="WebStore.pk home"><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" /></a>
+        <button class="menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false">Menu</button>
+        <div class="header-menu" id="header-menu">
+          <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/#pricing">Pricing</a>
+            <a href="/why-wrenio/">Compare webshops</a>
+            <a href="/guides/" aria-current={isIndex ? 'page' : undefined}>Guides</a>
+          </nav>
+          <a class="button small" href="/#contact">Ask for a walkthrough <span aria-hidden="true">↗︎</span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap footer guides-footer">
+      <a class="logo" href="/" aria-label="WebStore.pk home"><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" loading="lazy" /></a>
+      <nav aria-label="Footer navigation">
+        <a href="/guides/">Guides</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/partners/">Partners</a>
+        <a href="/login/">Store login</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="footer-bottom"><span>WebStore.pk · A service by <a href="https://ictmates.com/">ICT Mates</a></span><span>Powered by <a href="https://wreniocommerce.com/">Wrenio Commerce</a></span></div>
+    </footer>
+    <script src="../scripts/active-navigation.ts"></script>
+  </body>
+</html>

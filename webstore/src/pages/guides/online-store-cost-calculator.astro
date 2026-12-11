@@ -1,0 +1,169 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-store-cost-calculator/';
+const shareUrl = new URL(path, Astro.site).href;
+interface CostField {
+  name: string;
+  label: string;
+  value?: number;
+  whole?: boolean;
+  percent?: boolean;
+}
+const costGroups: { title: string; help: string; fields: CostField[] }[] = [
+  {
+    title: 'First-year fixed costs',
+    help: 'Use the actual amount due in year one. WebStore.pk’s annual plan is prefilled. You can enter a quote from any provider. If your plan includes hosting, leave hosting at zero.',
+    fields: [
+      { name: 'platform', label: 'Store subscription (PKR)', value: 30000 },
+      { name: 'hosting', label: 'Hosting (PKR)' },
+      { name: 'domain', label: 'Domain registration (PKR)' },
+      { name: 'setup', label: 'One-time setup (PKR)' },
+      { name: 'tools', label: 'Apps and maintenance (PKR)' },
+    ],
+  },
+  {
+    title: 'Monthly delivery and returns',
+    help: 'Count dispatched parcels, including failed deliveries. Use what your shop pays after any delivery charges you collect from customers. Enter only the additional fee for a return.',
+    fields: [
+      { name: 'parcels', label: 'Parcels dispatched per month', whole: true },
+      { name: 'delivery', label: 'Net delivery cost per parcel (PKR)' },
+      { name: 'returnRate', label: 'Parcels with a return charge (%)', percent: true },
+      { name: 'returnFee', label: 'Extra charge per returned parcel (PKR)' },
+    ],
+  },
+  {
+    title: 'Monthly payment costs',
+    help: 'Use the amount processed online for percentage fees. Add flat processing or cash-on-delivery (COD) fees here if they are billed separately from delivery.',
+    fields: [
+      { name: 'onlineSales', label: 'Online payments per month (PKR)' },
+      { name: 'paymentRate', label: 'Online processing fee (%)', percent: true },
+      { name: 'flatFees', label: 'Other payment and COD fees (PKR/month)' },
+    ],
+  },
+];
+---
+<GuidesLayout
+  title="Online Store Cost Calculator (PKR)"
+  description="Free first-year online store budget calculator for Pakistan. Estimate your platform, domain, setup, delivery, returns and payment fees in Pakistani rupees."
+  {path}
+>
+  <div class="wrap calculator-page">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Online store cost calculator <em>in PKR</em></h1>
+      <p class="intro">Estimate what you’ll spend on your store in year one. Start with your own quotes or try the worked example from the <a href="/guides/online-store-cost-pakistan/">Pakistan online store cost guide</a>.</p>
+    </header>
+
+    <div class="calculator-grid">
+      <form class="cost-form" id="cost-form" hidden>
+        {costGroups.map(({ title, help, fields }, index) => (
+          <fieldset aria-describedby={`cost-help-${index}`}>
+            <legend>{title}</legend>
+            <p id={`cost-help-${index}`}>{help}</p>
+            <div class="cost-fields">
+              {fields.map(({ name, label, value, whole, percent }) => (
+                <label for={name}>{label}
+                  <input id={name} name={name} type="number" min="0" max={percent ? 100 : undefined} step={whole ? 1 : 0.01} inputmode={whole ? 'numeric' : 'decimal'} value={value ?? 0} />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <div class="cost-actions">
+          <button class="button" type="submit">Calculate estimate</button>
+          <button class="button outline" type="button" id="load-example">Load worked example</button>
+          <button class="guide-link-button" type="reset">Reset inputs</button>
+        </div>
+      </form>
+
+      <aside class="cost-result" aria-labelledby="cost-result-title">
+        <h2 id="cost-result-title">Your estimated costs</h2>
+        <dl>
+          <div class="cost-total"><dt>First-year total</dt><dd id="first-year">PKR 30,000</dd></div>
+          <div><dt>Average per month</dt><dd id="monthly-average">PKR 2,500</dd></div>
+          <div><dt>First-year fixed costs</dt><dd id="fixed-cost">PKR 30,000</dd></div>
+          <div><dt>Monthly delivery and returns</dt><dd id="delivery-cost">PKR 0</dd></div>
+          <div><dt>Monthly payment and COD fees</dt><dd id="payment-cost">PKR 0</dd></div>
+        </dl>
+        <p class="cost-note">This is a budget estimate from the figures entered. Add inventory, advertising, staffing and applicable taxes separately.</p>
+        <p class="cost-feedback" id="cost-feedback" role="status"></p>
+        <noscript><p>This example shows the WebStore.pk annual plan with no extra costs. Enable JavaScript to enter your own figures, or use the formula below.</p></noscript>
+        <button class="button outline" type="button" id="copy-calculator" hidden>Copy calculator link</button>
+        <p class="cost-feedback" id="copy-feedback" role="status"></p>
+      </aside>
+    </div>
+
+    <section class="guide-section calculator-method" aria-labelledby="calculator-method">
+      <h2 id="calculator-method">How the calculator works</h2>
+      <p><strong>First-year total</strong> = platform, hosting, domain, setup and apps or maintenance for year one + 12 × monthly selling costs.</p>
+      <p><strong>Monthly selling costs</strong> = dispatches × net delivery cost + dispatches × return rate × additional return charge + online payments × processing rate + other monthly payment fees. Percentage inputs are divided by 100.</p>
+      <p>The estimate uses the same monthly volume for all 12 months. The average monthly figure divides total costs by 12, including costs you may pay upfront.</p>
+      <p>Share or cite this tool at <a id="calculator-link" href={shareUrl}>webstore.pk{path}</a>.</p>
+    </section>
+  </div>
+</GuidesLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#cost-form')!;
+  const costFeedback = document.querySelector<HTMLElement>('#cost-feedback')!;
+  const money = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 2 });
+  const format = (amount: number) => `PKR ${money.format(amount)}`;
+
+  function getInput(name: string) {
+    return form.elements.namedItem(name) as HTMLInputElement;
+  }
+
+  function calculate() {
+    const read = (name: string) => getInput(name).valueAsNumber || 0;
+    const fixed = read('platform') + read('hosting') + read('domain') + read('setup') + read('tools');
+    const dispatched = read('parcels');
+    const delivery = dispatched * (read('delivery') + read('returnRate') / 100 * read('returnFee'));
+    const payments = read('onlineSales') * read('paymentRate') / 100 + read('flatFees');
+    const total = fixed + 12 * (delivery + payments);
+
+    if (!Number.isSafeInteger(Math.round(total * 100))) {
+      costFeedback.textContent = 'This estimate is too large to calculate accurately. Enter smaller amounts.';
+      return;
+    }
+
+    const results = {
+      'first-year': total,
+      'monthly-average': total / 12,
+      'fixed-cost': fixed,
+      'delivery-cost': delivery,
+      'payment-cost': payments,
+    };
+    for (const [id, amount] of Object.entries(results)) {
+      document.getElementById(id)!.textContent = format(amount);
+    }
+    costFeedback.textContent = `Estimate updated. First year ${format(total)}. Average per month ${format(total / 12)}.`;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    calculate();
+  });
+  form.addEventListener('reset', () => requestAnimationFrame(calculate));
+  document.querySelector<HTMLButtonElement>('#load-example')!.addEventListener('click', () => {
+    form.reset();
+    const example = { domain: 4200, parcels: 20, delivery: 180, returnRate: 10, returnFee: 120, onlineSales: 20000, paymentRate: 2 };
+    for (const [name, value] of Object.entries(example)) {
+      getInput(name).value = String(value);
+    }
+  });
+  form.hidden = false;
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy-calculator')!;
+  const link = document.querySelector<HTMLAnchorElement>('#calculator-link')!;
+  const copyFeedback = document.querySelector<HTMLElement>('#copy-feedback')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      copyFeedback.textContent = 'Calculator link copied.';
+    } catch {
+      copyFeedback.textContent = `Copy this link to share: ${link.href}`;
+    }
+  });
+  copy.hidden = false;
+</script>

@@ -1,0 +1,90 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/instagram-whatsapp-online-store-pakistan/';
+const title = 'From Instagram and WhatsApp to Your Own Online Store in Pakistan';
+const description = 'A step-by-step guide for Pakistani Instagram and WhatsApp sellers. Prepare your products, set up payments and delivery, test an order and share your store link.';
+const published = '2026-12-12';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>From Instagram and WhatsApp to your own online store in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates · <time datetime={published}>12 December 2026</time></p>
+      <p class="intro">Start with the products you already sell. Put their prices, stock and delivery details on your website, complete a test order from your phone, then share the store with existing customers. Keep Instagram for discovery and WhatsApp for questions and order support.</p>
+      <a class="button" href="/guides/online-store-launch-checklist/">Open the one-page launch checklist <span aria-hidden="true">↗︎</span></a>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#products">First products</a>
+      <a href="#checkout">Delivery and payments</a>
+      <a href="#test-order">Test order</a>
+      <a href="#share-store">Share your store</a>
+      <a href="#first-week">First week</a>
+    </nav>
+
+    <section class="guide-section" id="products">
+      <h2>1. List your best sellers first</h2>
+      <p>Pick five to ten products you can reliably ship. Your existing posts and chats can help you identify which items people ask about and what they need to know before ordering. Use your own photos and turn the questions you answer repeatedly into product details.</p>
+      <ul class="guide-checklist">
+        <li><strong>Name, price and photos.</strong> Use a name people can recognise, a price in PKR, and clear photos of the item and its variations.</li>
+        <li><strong>Options and stock.</strong> For each size, colour or pack, record the available quantity. When you accept an order in WhatsApp, adjust store stock so both channels reflect what’s left.</li>
+        <li><strong>Buying details.</strong> Add the measurements, materials, what’s in the box, or other information buyers typically ask you for.</li>
+      </ul>
+      <figure class="guide-figure">
+        <a href="/guide-images/e-bazar-catalogue.webp"><img src="/guide-images/e-bazar-catalogue.webp" width="1120" height="735" loading="lazy" decoding="async" alt="Enlarge the E-Bazar catalogue screenshot showing five suits with rupee prices and out-of-stock labels" /></a>
+        <figcaption>E-Bazar’s catalogue lets shoppers compare products, prices and availability at a glance. <a href="https://e-bazar.webstore.pk/?category=Unstitched%20Suits">View the live catalogue</a>.</figcaption>
+      </figure>
+      <figure class="guide-figure">
+        <a href="/guide-images/e-bazar-product.png"><img src="/guide-images/e-bazar-product.png" width="1120" height="735" loading="lazy" decoding="async" alt="Enlarge the E-Bazar product page screenshot showing an embroidered suit photo, product title and description" /></a>
+        <figcaption>A product page gives shoppers a larger photo and room to read the details before they order. <a href="https://e-bazar.webstore.pk/products/premium-3-piece-heavy-embroidered-chiffon-suit-with-silk-trouser">View the live product page</a>.</figcaption>
+      </figure>
+      <p>Choose the web address you’ll share. A WebStore.pk subdomain is included with a managed store, and you can connect your own domain. Add your store, setup, payment and delivery quotes to the <a href="/guides/online-store-cost-calculator/">PKR cost calculator</a> before you commit.</p>
+    </section>
+
+    <section class="guide-section" id="checkout">
+      <h2>2. Set up delivery and payment before launch</h2>
+      <p>Decide where you can deliver, how much the buyer pays, when you normally dispatch, and what happens if a parcel comes back. Ask your courier for written rates, cash-on-delivery (COD) collection terms, payout timing and extra return charges. Put the delivery fee and available payment methods where buyers can see them before they confirm an order.</p>
+      <p>If you offer COD, decide how you’ll confirm the address and phone number before dispatch. If you plan to accept online payments, confirm onboarding, fees and when funds are paid out with your chosen provider. Publish your exchange or return policy with the time limit, who pays return postage and how buyers can contact you.</p>
+    </section>
+
+    <section class="guide-section" id="test-order">
+      <h2>3. Complete one test order on a phone</h2>
+      <ol class="guide-checklist">
+        <li>Open the store as a customer. Choose a product and variant, add it to the cart, and complete checkout using a test address your team controls.</li>
+        <li>Check the shipping charge, total, payment method and confirmation. If you offer online payments, use the provider’s test mode when available.</li>
+        <li>Find the order in your admin and check the item, quantity, address, phone number and stock. Mark it as a test for your team and clear it before dispatch.</li>
+      </ol>
+      <p>Ask someone who hasn’t used the site to repeat the process. Watch for questions they still need to ask in chat, such as whether a size is available or what delivery costs to their city.</p>
+    </section>
+
+    <section class="guide-section" id="share-store">
+      <h2>4. Share the link where customers already find you</h2>
+      <p><strong>Instagram.</strong> Add the shop URL to your profile links and give it a clear name such as “Shop our collection.” Pin a launch post that tells buyers where to find the link and how to ask a question. <a href="https://help.instagram.com/362497417173378/">Instagram profile-link help</a>.</p>
+      <p><strong>WhatsApp Business.</strong> Add the web address to your business profile. When someone asks about a specific item, send its product link so they can open the right page straight away. <a href="https://faq.whatsapp.com/665179381840568/">WhatsApp business-profile help</a>.</p>
+      <blockquote class="guide-message">Thanks for asking! You can see the available sizes and delivery cost here: [product link]. If you have a question before ordering, reply here and I’ll help.</blockquote>
+      <p>Tap the links yourself from both apps. The pages should load on your phone, with the right product, price and options visible.</p>
+    </section>
+
+    <section class="guide-section" id="first-week">
+      <h2>5. Use the first week to fix what slows buyers down</h2>
+      <p>Invite a few customers who already know your business to try the shop. Note which orders still come through messages and which questions keep coming up. If people keep asking about sizing, add a size guide. If deliveries get delayed because addresses are incomplete, make the address instructions clearer. Expand the catalogue after your first products and orders are working smoothly.</p>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-launch-checklist/">Get the launch checklist <span aria-hidden="true">↗︎</span></a>
+        <a class="text-link" href="/#contact">Ask for a WebStore walkthrough <span aria-hidden="true">↗︎</span></a>
+      </div>
+    </section>
+  </article>
+</GuidesLayout>

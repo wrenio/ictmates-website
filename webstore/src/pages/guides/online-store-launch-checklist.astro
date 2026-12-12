@@ -1,0 +1,59 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-store-launch-checklist/';
+const guide = '/guides/instagram-whatsapp-online-store-pakistan/';
+const checklist = [
+  { title: 'Products and store', items: [
+    'Pick five to ten products you can ship reliably.',
+    'Add photos, PKR prices, options and stock for each item.',
+    'Check your store address, contact details and product pages on a phone.',
+  ] },
+  { title: 'Delivery and payments', items: [
+    'Set your delivery areas, fees and dispatch times.',
+    'Confirm which payment options you can offer and where buyers see them.',
+    'Publish your return and exchange terms and how customers can reach you.',
+  ] },
+  { title: 'Test order', items: [
+    'Place a test order and check the final total, delivery fee and confirmation.',
+    'Check order details and stock in the admin. Clear the test before dispatch.',
+    'Ask someone else to try the checkout on a phone.',
+  ] },
+  { title: 'Instagram and WhatsApp', items: [
+    'Add your store link to your Instagram and WhatsApp Business profiles.',
+    'Prepare a launch post and a short reply that includes a product link.',
+    'Open the links from both apps and check that each goes to the right page.',
+  ] },
+];
+---
+<GuidesLayout
+  title="Online Store Launch Checklist for Pakistani Sellers"
+  description="A free, printable one-page checklist for launching your own online store in Pakistan from Instagram or WhatsApp. Check products, delivery, payments and your first order."
+  {path}
+>
+  <article class="wrap guide-article launch-checklist">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href={guide}>← Read the launch guide</a>
+      <h1>Online store <em>launch checklist</em></h1>
+      <p class="intro">For Instagram and WhatsApp sellers in Pakistan. Tick each item as you get it ready, or print a copy for your team.</p>
+      <button class="button outline launch-print" id="print-launch-checklist" type="button" hidden>Print or save as PDF</button>
+    </header>
+    <div class="launch-checklist-grid">
+      {checklist.map(({ title, items }) => (
+        <fieldset>
+          <legend>{title}</legend>
+          <ul>
+            {items.map((item) => <li><label><input type="checkbox" /><span>{item}</span></label></li>)}
+          </ul>
+        </fieldset>
+      ))}
+    </div>
+    <p class="launch-checklist-source">WebStore.pk · <a href={new URL(path, Astro.site).href}>webstore.pk{path}</a></p>
+  </article>
+</GuidesLayout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('#print-launch-checklist')!;
+  printButton.addEventListener('click', () => window.print());
+  printButton.hidden = false;
+</script>

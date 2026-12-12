@@ -116,15 +116,63 @@
 .calculator-method { max-width: 74ch; }
 .calculator-method a { overflow-wrap: anywhere; }
 
+.guide-related { margin-top: 20px; }
+.guide-figure { margin: 24px 0; }
+.guide-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.guide-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.guide-message {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-inline-start: 4px solid var(--teal);
+  background: #e8f6f5;
+}
+.launch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.launch-print { cursor: pointer; }
+.launch-print[hidden] { display: none; }
+.launch-checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.launch-checklist fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.launch-checklist legend { padding-inline: 5px; font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 700; }
+.launch-checklist ul { list-style: none; margin: 0; padding: 0; }
+.launch-checklist label { display: flex; align-items: flex-start; gap: 10px; padding-block: 7px; cursor: pointer; }
+.launch-checklist input { flex: 0 0 auto; width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--teal); }
+.launch-checklist input:focus-visible { outline: 3px solid #bf670e; outline-offset: 3px; }
+.launch-checklist-source { margin-top: 24px; font-size: 14px; overflow-wrap: anywhere; }
+.launch-checklist-source a { text-decoration: underline; text-underline-offset: 3px; }
+
 @media (min-width: 761px) and (min-height: 640px) {
   .cost-result { position: sticky; top: 96px; }
 }
 
 @media (max-width: 760px) {
-  .guides-grid, .calculator-grid { grid-template-columns: minmax(0, 1fr); }
+  .guides-grid, .calculator-grid, .launch-checklist-grid { grid-template-columns: minmax(0, 1fr); }
   .guides-footer nav { justify-content: flex-start; gap: 12px 16px; }
 }
 
 @media (max-width: 440px) {
   .cost-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  body:has(.launch-checklist) { background: white; color: black; }
+  body:has(.launch-checklist) > :is(.skip, .site-header, .guides-footer),
+  .launch-checklist .guide-back,
+  .launch-checklist .launch-print { display: none; }
+  .launch-checklist { max-width: none; padding: 0; }
+  .launch-checklist .guide-heading { padding-block: 0 12pt; }
+  .launch-checklist .guide-heading h1 { font-size: 30pt; letter-spacing: -.03em; text-shadow: none; }
+  .launch-checklist .guide-heading em { background: none; color: black; -webkit-text-fill-color: currentColor; }
+  .launch-checklist .intro { font-size: 11pt; margin-bottom: 0; color: black; }
+  .launch-checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9pt; }
+  .launch-checklist fieldset { border-color: #999; padding: 3pt 8pt 6pt; break-inside: avoid; }
+  .launch-checklist legend { font-size: 12pt; }
+  .launch-checklist label { padding-block: 4pt; font-size: 10pt; line-height: 1.35; }
+  .launch-checklist input { width: 11pt; height: 11pt; margin-top: 0; }
+  .launch-checklist-source { font-size: 9pt; }
 }

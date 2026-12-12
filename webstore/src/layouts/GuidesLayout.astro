@@ -44,7 +44,7 @@ const isIndex = path === '/guides/';
         <div class="header-menu" id="header-menu">
           <nav aria-label="Main navigation">
             <a href="/">Home</a>
-            <a href="/#pricing">Pricing</a>
+            <a href="/pricing/" aria-current={path === '/pricing/' ? 'page' : undefined}>Pricing</a>
             <a href="/why-wrenio/">Compare webshops</a>
             <a href="/guides/" aria-current={isIndex ? 'page' : undefined}>Guides</a>
           </nav>
@@ -57,7 +57,7 @@ const isIndex = path === '/guides/';
       <a class="logo" href="/" aria-label="WebStore.pk home"><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" loading="lazy" /></a>
       <nav aria-label="Footer navigation">
         <a href="/guides/">Guides</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="/pricing/">Pricing</a>
         <a href="/partners/">Partners</a>
         <a href="/login/">Store login</a>
         <a href="/#contact">Contact</a>

@@ -1,0 +1,69 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/pk-domain-for-online-store/';
+const title = 'How to Choose a .pk Domain for Your Online Store';
+const description = 'Choose a .pk domain for your online store, check the current registration price, and connect an existing domain without disrupting your business email.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to choose a .pk domain for your online store</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Choose a name your customers can spell, check it in PKNIC’s domain lookup, and confirm who will be listed as the registrant before paying. If you already own the address you want, ask your store provider for the DNS records to connect it.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#address">Choose an address</a>
+      <a href="#price">Registration cost</a>
+      <a href="#connect">Connect your domain</a>
+      <a href="#check">Launch checks</a>
+    </nav>
+
+    <section class="guide-section" id="address">
+      <h2>Choose an address customers can recognise</h2>
+      <p><code>yourbrand.pk</code> and <code>yourbrand.com.pk</code> are examples of addresses you can register if available. A subdomain such as <code>yourbrand.webstore.pk</code> can be a useful starting address while you set up the shop. That address belongs to the provider’s domain, so ask what happens to old links if you later move the shop. Both WebStore.pk plans include a subdomain. <a href="/pricing/">See WebStore.pk plans and domain options</a>.</p>
+      <ul class="guide-checklist">
+        <li>Write down two or three names close to the brand customers already know. Say each aloud and ask someone to type it after hearing it once.</li>
+        <li>Check each name with PKNIC’s WHOIS lookup. Availability in WHOIS is one check. Also search for similar businesses and review PKNIC’s naming rules before paying.</li>
+        <li>If you want to manage the name directly, register it in your own or your business’s name using an account you control. If a provider arranges registration, ask whose name will appear as the registrant and how renewal, DNS access and transfer work.</li>
+      </ul>
+      <p>Find the lookup and naming guidance on the registry website. <a href="https://pknic.net.pk/">PKNIC domain lookup and FAQs</a>.</p>
+    </section>
+
+    <section class="guide-section" id="price">
+      <h2>How much does a .pk domain cost?</h2>
+      <p>PKNIC lists the fee for Pakistan-based registrants at Rs. 2,100 per year, charged in two-year periods. That is Rs. 4,200 for the first two years at the registry’s listed rate, checked <time datetime="2026-12-17">17 December 2026</time>. If you buy through a reseller, confirm the total and renewal price before ordering. Ask which services, such as DNS or email hosting, are billed separately. <a href="https://pknic.net.pk/PaymentSlip-2.pdf">PKNIC registration fees (PDF)</a>.</p>
+      <p>If you pay for two years at launch, include the full amount in the first-year cash budget and set a renewal reminder before the domain expires. <a href="/guides/online-store-cost-calculator/">Estimate your launch budget in PKR</a>.</p>
+    </section>
+
+    <section class="guide-section" id="connect">
+      <h2>Connect a domain you already own</h2>
+      <ol class="guide-checklist">
+        <li><strong>Find where DNS is managed.</strong> It may be with your registrar, reseller or a separate DNS provider. Copy the current records and identify any that handle business email.</li>
+        <li><strong>Ask your store provider for the exact records.</strong> Get the instructions for the main domain and the <code>www</code> version. Ask which address should be primary and how the other will redirect to it.</li>
+        <li><strong>Update the website records using those instructions.</strong> Keep your mail records in place. If the provider requires a nameserver change, have the existing mail records and other required records added to the new DNS zone before switching.</li>
+        <li><strong>Wait for the connection and HTTPS certificate.</strong> DNS updates reach networks at different times. Ask your store provider to confirm when HTTPS is active on both addresses.</li>
+      </ol>
+    </section>
+
+    <section class="guide-section" id="check">
+      <h2>Check the address before sending it to customers</h2>
+      <p>Open both addresses on your phone. Confirm they load over HTTPS and end up at the primary address. Open a product and complete a test order. If you use email on the domain, send a message to and from an account on a different domain. Once everything works, update the links in your social profiles and order messages.</p>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-launch-checklist/">Get the online store launch checklist</a>
+      </div>
+    </section>
+  </article>
+</GuidesLayout>

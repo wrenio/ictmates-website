@@ -1,0 +1,68 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/daraz-vs-own-online-store-pakistan/';
+const title = 'Daraz vs Your Own Online Store in Pakistan';
+const description = 'Compare selling on Daraz with running your own online store in Pakistan. Check discovery, selling fees, customer relationships and the economics of each channel.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Daraz vs your own online store in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Daraz gives your products a place in a marketplace where people already shop. Your own website gives you control over how you present your products, with the work of bringing shoppers to the site. Start with the channel you can run reliably. Test both if you can keep stock and orders accurate across them.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#compare">Compare the channels</a>
+      <a href="#costs">Worked example</a>
+      <a href="#test">Test your first products</a>
+    </nav>
+
+    <section class="guide-section" id="compare">
+      <h2>Compare discovery, checkout and customer relationships</h2>
+      <ul class="guide-checklist">
+        <li><strong>Discovery.</strong> Daraz shoppers can find your listings while browsing the marketplace alongside other sellers. On your store, bring people in through search, your social profiles, existing customers or advertising. Budget for the time and cost of making those channels work.</li>
+        <li><strong>Checkout and delivery.</strong> Daraz processes marketplace payments and provides seller tools in Seller Center. Check your account’s delivery, fulfilment and returns options. With your own store, choose how customers pay and how you’ll dispatch, track and reconcile orders. <a href="https://pages.daraz.pk/wow/i/pk/help/marketplace-agreement">Daraz Pakistan Marketplace Agreement</a>.</li>
+        <li><strong>Brand and customer service.</strong> Your Daraz listings sit inside the marketplace experience. Follow its current seller terms for marketplace orders and customer data. On your site, you control your product pages and support experience. Collect only the details you need to fulfil and support orders, and use appropriate permissions for marketing.</li>
+        <li><strong>Fees.</strong> Daraz advertises no listing fee. The marketplace agreement sets out commission under its Commission Schedule and allows certain other deductions where applicable. Check the current schedule for your category and review your settlement statement. A standalone site can still have fees for the store platform, apps, payment processing, delivery, returns and acquiring customers. <a href="https://www.daraz.pk/sell/">Daraz seller overview</a> · <a href="https://pages.daraz.pk/wow/i/pk/help/marketplace-agreement">Daraz Pakistan Marketplace Agreement</a>.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" id="costs">
+      <h2>Work out what each channel leaves you</h2>
+      <p>Suppose 20 one-unit orders are delivered and kept in a month. Each sells for Rs. 2,500, with a product cost of Rs. 1,100 and packaging of Rs. 100. The figures below illustrate the method. Use your actual prices, retained orders and packaging costs for each channel.</p>
+      <dl class="guide-example">
+        <div><dt>Product revenue on 20 retained orders</dt><dd>Rs. 50,000</dd></div>
+        <div><dt>Products and packaging</dt><dd>Rs. 24,000</dd></div>
+        <div><dt>Amount left before channel costs</dt><dd>Rs. 26,000</dd></div>
+      </dl>
+      <p>On Daraz, deduct the commission and other selling costs you actually incur. On your own store, deduct payment and delivery costs, returns, customer acquisition and the store’s share of monthly fixed costs. Include failed shipments in the channel that incurred them. If you start from a payout statement, check which charges have already been deducted. Keep payout timing separate so you can also see when cash will reach your bank.</p>
+      <p>If you’re comparing store software as well, use the same list of requirements for each platform. <a href="/why-wrenio/#comparison">Compare Shopify, WooCommerce and WebStore.pk</a>.</p>
+    </section>
+
+    <section class="guide-section" id="test">
+      <h2>Test a small catalogue before committing to both</h2>
+      <ol class="guide-checklist">
+        <li><strong>Choose a few products you can restock.</strong> Use complete descriptions and clear photos. Choose products you can price sustainably after channel costs.</li>
+        <li><strong>Keep one stock record.</strong> Deduct items as orders come in or allocate stock to each channel so both cannot sell the last unit.</li>
+        <li><strong>Compare settled orders.</strong> Track what sold, what came back, the costs you paid and the time you spent. Add more products to the channel you can serve profitably and reliably.</li>
+      </ol>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-cost-calculator/">Estimate your own store costs in PKR</a>
+        <a class="text-link" href="/guides/online-store-launch-checklist/">Open the launch checklist</a>
+      </div>
+    </section>
+  </article>
+</GuidesLayout>

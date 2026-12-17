@@ -3,67 +3,106 @@ import GuidesLayout from '../../layouts/GuidesLayout.astro';
 ---
 <GuidesLayout
   title="Ecommerce Guides for Pakistani Sellers"
-  description="Ecommerce guides and free tools for Pakistani sellers. Estimate your store costs, launch from Instagram or WhatsApp, and set up cash on delivery."
+  description="Practical ecommerce guides and free tools for Pakistani sellers. Plan your costs, launch a store, choose delivery and payments, and improve your product pages."
   path="/guides/"
 >
   <section class="wrap guides-hero" aria-labelledby="guides-title">
     <h1 id="guides-title">Ecommerce guides<br />for <em>Pakistani sellers.</em></h1>
     <p class="intro">Work out what it takes to launch and run your own online store in Pakistan.</p>
+    <nav class="guide-contents" aria-label="Guide categories">
+      <a href="#start">Plan and launch</a>
+      <a href="#payments">Delivery and payments</a>
+      <a href="#run">Run and grow your store</a>
+    </nav>
   </section>
-  <div class="wrap guides-grid">
-    <article class="guides-card">
-      <p class="eyebrow">Store planning</p>
-      <h2>How much does an online store cost in Pakistan?</h2>
-      <p>Compare the costs of a managed shop, Shopify and WooCommerce. See which expenses to budget for before you launch.</p>
-      <a class="text-link" href="/guides/online-store-cost-pakistan/">Read the cost guide <span aria-hidden="true">↗︎</span></a>
-    </article>
-    <article class="guides-card guides-card-tool">
-      <p class="eyebrow">Free calculator</p>
-      <h2>Online store cost calculator in PKR</h2>
-      <p>Use your own platform, setup, payment and courier quotes to estimate your first-year and monthly costs.</p>
-      <a class="text-link" href="/guides/online-store-cost-calculator/">Calculate your budget <span aria-hidden="true">↗︎</span></a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Store launch</p>
-      <h2>From Instagram and WhatsApp to your own online store in Pakistan</h2>
-      <p>List your first products, test checkout on your phone and share your store with existing customers.</p>
-      <a class="text-link" href="/guides/instagram-whatsapp-online-store-pakistan/">Read the launch guide <span aria-hidden="true">↗︎</span></a>
-    </article>
-    <article class="guides-card guides-card-tool">
-      <p class="eyebrow">Printable checklist</p>
-      <h2>Online store launch checklist</h2>
-      <p>Check off products, payments, delivery and your first test order. Print or share a one-page copy with your team.</p>
-      <a class="text-link" href="/guides/online-store-launch-checklist/">Open the launch checklist <span aria-hidden="true">↗︎</span></a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Delivery and payments</p>
-      <h2>How to set up cash on delivery in Pakistan</h2>
-      <p>Compare courier quotes, confirm orders before dispatch, and track payouts and returned parcels.</p>
-      <a class="text-link" href="/guides/cash-on-delivery-pakistan/">Read the cash-on-delivery guide <span aria-hidden="true">↗︎</span></a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Delivery and payments</p>
-      <h2>How to reduce COD returns in Pakistan</h2>
-      <p>Track why parcels come back, act on failed delivery attempts, and calculate return costs in PKR.</p>
-      <a class="text-link" href="/guides/reduce-cod-returns-pakistan/">Read the COD returns guide</a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Delivery and payments</p>
-      <h2>How to choose an ecommerce courier in Pakistan</h2>
-      <p>Use the same quote checklist for each courier, then test delivery and payout on your regular routes.</p>
-      <a class="text-link" href="/guides/ecommerce-courier-pakistan/">Open the courier comparison guide</a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Store setup</p>
-      <h2>How to choose a .pk domain for your online store</h2>
-      <p>Check the registry price and learn how to connect an address to your store.</p>
-      <a class="text-link" href="/guides/pk-domain-for-online-store/">Read the .pk domain guide</a>
-    </article>
-    <article class="guides-card">
-      <p class="eyebrow">Sales channels</p>
-      <h2>Daraz vs your own online store in Pakistan</h2>
-      <p>Compare discovery, fees and customer service, and work out what you keep from each sale.</p>
-      <a class="text-link" href="/guides/daraz-vs-own-online-store-pakistan/">Compare selling channels</a>
-    </article>
-  </div>
+  <section class="wrap guide-category" id="start" aria-labelledby="start-heading">
+    <h2 id="start-heading">Plan and launch</h2>
+    <div class="guides-grid">
+      <article class="guides-card">
+        <h3>Launch from Instagram and WhatsApp</h3>
+        <p>List your first products, test checkout on your phone and share your store with existing customers.</p>
+        <a class="text-link" href="/guides/instagram-whatsapp-online-store-pakistan/">Read the launch guide</a>
+      </article>
+      <article class="guides-card guides-card-tool">
+        <h3>Online store launch checklist</h3>
+        <p>Check off products, payments, delivery and your first test order. Print or share a one-page copy.</p>
+        <a class="text-link" href="/guides/online-store-launch-checklist/">Open the launch checklist</a>
+      </article>
+      <article class="guides-card">
+        <h3>How much does an online store cost in Pakistan?</h3>
+        <p>Compare the costs of a managed shop, Shopify and WooCommerce. See which expenses to budget for before you launch.</p>
+        <a class="text-link" href="/guides/online-store-cost-pakistan/">Read the cost guide</a>
+      </article>
+      <article class="guides-card guides-card-tool">
+        <h3>Online store cost calculator in PKR</h3>
+        <p>Use your own platform, setup, payment and courier quotes to estimate your first-year and monthly costs.</p>
+        <a class="text-link" href="/guides/online-store-cost-calculator/">Calculate your budget</a>
+      </article>
+      <article class="guides-card">
+        <h3>Choose a .pk domain for your online store</h3>
+        <p>Check the registry price and learn how to connect an address to your store.</p>
+        <a class="text-link" href="/guides/pk-domain-for-online-store/">Read the .pk domain guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Online store migration checklist</h3>
+        <p>Export products and stock from Shopify or WooCommerce, test an import and preserve the links customers use.</p>
+        <a class="text-link" href="/guides/online-store-migration-pakistan/">Open the migration checklist</a>
+      </article>
+    </div>
+  </section>
+  <section class="wrap guide-category" id="payments" aria-labelledby="payments-heading">
+    <h2 id="payments-heading">Delivery and payments</h2>
+    <div class="guides-grid">
+      <article class="guides-card">
+        <h3>Online payment options for Pakistani sellers</h3>
+        <p>Compare gateways, bank transfers, Raast and COD. Check fees, payouts and refunds before you launch.</p>
+        <a class="text-link" href="/guides/ecommerce-payments-pakistan/">Read the payments guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Set up cash on delivery in Pakistan</h3>
+        <p>Compare courier quotes, confirm orders before dispatch, and track payouts and returned parcels.</p>
+        <a class="text-link" href="/guides/cash-on-delivery-pakistan/">Read the COD setup guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Reduce COD returns in Pakistan</h3>
+        <p>Track why parcels come back, act on failed delivery attempts, and calculate return costs in PKR.</p>
+        <a class="text-link" href="/guides/reduce-cod-returns-pakistan/">Read the COD returns guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Choose an ecommerce courier in Pakistan</h3>
+        <p>Compare rates and payout terms for the same route with a reusable quote worksheet.</p>
+        <a class="text-link" href="/guides/ecommerce-courier-pakistan/">Open the courier comparison guide</a>
+      </article>
+    </div>
+  </section>
+  <section class="wrap guide-category" id="run" aria-labelledby="run-heading">
+    <h2 id="run-heading">Run and grow your store</h2>
+    <div class="guides-grid">
+      <article class="guides-card">
+        <h3>Set up an online clothing store</h3>
+        <p>Plan your first collection, show sizes clearly and track stock for each variant.</p>
+        <a class="text-link" href="/guides/online-clothing-store-pakistan/">Read the clothing store guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Product page SEO and AI search</h3>
+        <p>Improve product titles, descriptions, variants and image alt text with an annotated example.</p>
+        <a class="text-link" href="/guides/product-page-seo-pakistan/">Read the product page SEO guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Manage stock and orders</h3>
+        <p>Use one stock record for your website and WhatsApp orders, with a worked example.</p>
+        <a class="text-link" href="/guides/online-store-order-management/">Read the stock and orders guide</a>
+      </article>
+      <article class="guides-card">
+        <h3>Daraz vs your own online store</h3>
+        <p>Compare discovery, fees and customer service, and work out what you keep from each sale.</p>
+        <a class="text-link" href="/guides/daraz-vs-own-online-store-pakistan/">Compare selling channels</a>
+      </article>
+    </div>
+  </section>
 </GuidesLayout>
+
+<style>
+  .guide-category { margin-bottom: 42px; }
+  .guide-category > h2 { margin-bottom: 18px; }
+</style>

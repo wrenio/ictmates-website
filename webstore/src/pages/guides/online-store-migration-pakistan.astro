@@ -1,0 +1,66 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-store-migration-pakistan/';
+const title = 'Online Store Migration Checklist for Pakistan';
+const description = 'Move an online store from Shopify or WooCommerce. Export products and stock, map old URLs, test payments and delivery, and plan the switch.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Online store migration checklist for Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">A store migration moves your catalogue, stock and order workflow to a new platform. Export the old store, test a few products and variants first, and map existing product links before switching. Plan how you’ll handle orders placed while both systems are available.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#export">Export the catalogue</a>
+      <a href="#sample">Test an import</a>
+      <a href="#urls">Map old URLs</a>
+      <a href="#switch">Switch the store</a>
+    </nav>
+
+    <section class="guide-section" id="export">
+      <h2>1. Export products and save a stock snapshot</h2>
+      <ul class="guide-checklist">
+        <li><strong>Shopify.</strong> In the admin, open Products and use Export to download the product CSV. If you hold stock at more than one location, export the inventory CSV as well so you can reconcile quantities and locations. <a href="https://help.shopify.com/en/manual/products/import-export/export-products">Shopify product export</a> · <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv">Shopify inventory export</a>.</li>
+        <li><strong>WooCommerce.</strong> Open Products in WordPress and use the built-in CSV exporter. Check that the selected rows include your products and their variations. If you need fields created by plugins, use the custom metadata export option and check whether the new platform can import those fields. <a href="https://woocommerce.com/document/product-csv-importer-exporter/">WooCommerce CSV exporter</a>.</li>
+        <li><strong>Save the original files.</strong> Keep an untouched export and a working copy. Download product images you have permission to reuse if the CSV only points to the old store. Record pending shipments, refunds and returns separately.</li>
+      </ul>
+      <p>Product exports cover the catalogue. Review what the destination can import before deciding whether to move historical orders or customer accounts. Limit access and transfer only the data the new store needs.</p>
+    </section>
+
+    <section class="guide-section" id="sample">
+      <h2>2. Import and test a small sample</h2>
+      <p>Start with a simple product and a product with several variations. In the new store, compare titles, prices in PKR, descriptions, categories, pictures, product codes (SKUs), sizes and available stock against the old store. Check how the new platform expects parent products and variants to be written in the file.</p>
+      <p>After the sample passes, import the rest in batches and check for errors, skipped records or duplicates. Confirm how stock updates work before importing again. If you need help moving to WebStore.pk, share the source platform, catalogue size, variants, and whether you need historical data, redirects or custom work. ICT Mates can review the scope and discuss any additional costs. <a href="/pricing/">WebStore.pk plans and migration enquiries</a>.</p>
+    </section>
+
+    <section class="guide-section" id="urls">
+      <h2>3. Map product and category URLs</h2>
+      <p>Save the old URLs from your sitemap, catalogue or analytics. For each page you want to keep, record the matching new URL. Preserve the existing URL where possible. If it changes, ask your provider to set up a permanent redirect to the relevant new page and check that it lands where you expect.</p>
+      <p>Start with links that customers already use, including product links sent in WhatsApp. Update links inside the new site and make sure its sitemap uses the final URLs. Keep control of an old domain if you still need it to serve redirects. If the old address belongs to your provider, ask whether redirects can stay active after your account closes. <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google Search Central migration guidance</a> · <a href="/guides/pk-domain-for-online-store/">Connecting your existing domain</a>.</p>
+    </section>
+
+    <section class="guide-section" id="switch">
+      <h2>4. Reconcile stock and test before switching</h2>
+      <ol class="guide-checklist">
+        <li>Pick a quiet switch window. Decide where new orders will be accepted and stop overlapping sales while you take the final stock snapshot. Reconcile orders placed since the first export.</li>
+        <li>Test checkout on a phone. Check PKR totals, delivery and payment options, customer confirmation, stock reduction and what the order looks like in the admin.</li>
+        <li>Assign someone to monitor the first orders, redirects and payment confirmations. Keep a way to restore the previous storefront if checkout fails, and reconcile orders taken during the switch before using old stock figures again.</li>
+      </ol>
+      <p>After switching, test the links you share most often and confirm that the new sitemap uses the right domain. <a href="/guides/online-store-launch-checklist/">Open the launch checklist</a> · <a href="/guides/online-store-order-management/">Set up the stock and order workflow</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

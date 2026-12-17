@@ -40,7 +40,7 @@
 }
 
 .guides-card-tool { background: #e8f6f5; }
-.guides-card h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 14px; }
+.guides-card h3 { font-size: clamp(24px, 2.8vw, 32px); margin-bottom: 14px; }
 .guides-card .text-link { margin-top: auto; }
 .guides-footer nav { flex-wrap: wrap; }
 
@@ -163,7 +163,8 @@
   body:has(.launch-checklist) { background: white; color: black; }
   body:has(.launch-checklist) > :is(.skip, .site-header, .guides-footer),
   .launch-checklist .guide-back,
-  .launch-checklist .launch-print { display: none; }
+  .launch-checklist .launch-print,
+  .launch-checklist-links { display: none; }
   .launch-checklist { max-width: none; padding: 0; }
   .launch-checklist .guide-heading { padding-block: 0 12pt; }
   .launch-checklist .guide-heading h1 { font-size: 30pt; letter-spacing: -.03em; text-shadow: none; }

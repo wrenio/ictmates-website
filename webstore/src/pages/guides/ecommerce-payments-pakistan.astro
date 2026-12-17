@@ -1,0 +1,76 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/ecommerce-payments-pakistan/';
+const title = 'Online Payment Options for Ecommerce Sellers in Pakistan';
+const description = 'Compare payment gateways, bank transfers, Raast and cash on delivery for your Pakistani online store. Check fees, onboarding, payouts and refunds.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Online payment options for ecommerce sellers in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Choose payment methods your customers can use and your team can reconcile. A payment gateway can bring cards or digital wallets into checkout. Bank transfer and merchant Raast can also work if you can match incoming payments to orders. Cash on delivery lets customers pay when the parcel arrives.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#options">Payment options</a>
+      <a href="#providers">Gateway providers</a>
+      <a href="#quote">Fees and payouts</a>
+      <a href="#test">Test before launch</a>
+    </nav>
+
+    <section class="guide-section" id="options">
+      <h2>Choose how customers will pay</h2>
+      <dl class="guide-platforms">
+        <div><dt>Card or wallet checkout</dt><dd>Ask a payment gateway which cards and wallets it can enable for your business, and whether it connects to your store platform. Check how a successful payment updates the order.</dd></div>
+        <div><dt>Bank transfer or merchant Raast</dt><dd>Ask your bank or payment provider about merchant acceptance and matching each payment to an order. Raast Person-to-Merchant supports options including QR codes and Request to Pay. <a href="https://www.sbp.org.pk/our-subsidiaries/raast/raast-person-to-merchant">State Bank of Pakistan Raast merchant options</a>.</dd></div>
+        <div><dt>Cash on delivery (COD)</dt><dd>The courier collects payment on delivery and settles with you under your agreement. Compare collection, return and payout terms with your courier. <a href="/guides/cash-on-delivery-pakistan/">Read the COD setup guide</a>.</dd></div>
+      </dl>
+      <p>If you accept manual transfers, verify the funds in your own bank or merchant portal before marking an order as paid. Ask the customer to quote the order number where their payment method allows it.</p>
+    </section>
+
+    <section class="guide-section" id="providers">
+      <h2>Compare payment gateways for a Pakistan-based business</h2>
+      <p>Use these providers as a starting point. Check merchant eligibility and platform compatibility before you build checkout around any one option.</p>
+      <ul class="guide-checklist">
+        <li><strong>JazzCash.</strong> Review its merchant payment gateway and ask about application requirements, enabled payment methods and commercial terms for your business. <a href="https://www.jazzcash.com.pk/accept-payments/payment-gateway">JazzCash payment gateway</a>.</li>
+        <li><strong>easypaisa.</strong> Its merchant portal lists online payments and payment links. Check current onboarding steps, the payment methods available to your account and the settlement schedule. <a href="https://merchantportal.easypaisa.com.pk/">easypaisa merchant portal</a>.</li>
+        <li><strong>Safepay.</strong> Its public pricing listed 2.9% + Rs. 30 per successful domestic card payment when checked on <time datetime="2026-12-17">17 December 2026</time>. Confirm the applicable plan, taxes and any other charges. Its merchant agreement defines settlement timing by the schedule agreed with the merchant. <a href="https://getsafepay.pk/pricing">Safepay pricing</a> · <a href="https://getsafepay.pk/legal/content/services-agreement">Safepay merchant agreement</a>.</li>
+      </ul>
+      <p>WebStore.pk subscription payments are a separate part of running your shop. Ask ICT Mates which customer checkout methods can be set up for your store before choosing a provider. <a href="/pricing/">See WebStore.pk plans</a>.</p>
+    </section>
+
+    <section class="guide-section" id="quote">
+      <h2>Ask for a written quote, payout schedule and refund terms</h2>
+      <ul class="guide-checklist">
+        <li><strong>Onboarding.</strong> Ask which business types and products are accepted, what documents and bank details you need, and when you can use live checkout.</li>
+        <li><strong>Fees.</strong> Ask about percentage and fixed charges by method, setup or monthly fees, taxes, and charges for refunds, disputes or faster payouts.</li>
+        <li><strong>Settlement.</strong> Ask when payout timing starts, whether it is measured in business days, and how holidays, minimums or holds affect deposits. Request a sample statement with personal details removed.</li>
+        <li><strong>Refunds.</strong> Ask how to issue a full or partial refund, whether the original fees are returned and how a refund appears in the statement.</li>
+      </ul>
+      <p>For example, on a Rs. 2,500 order, an illustrative 2% fee plus Rs. 20 comes to Rs. 70. That leaves Rs. 2,430 before any other deductions. To estimate monthly costs, use the percentage fee on the online payment volume and add fixed fees for the expected number of transactions. <a href="/guides/online-store-cost-calculator/">Estimate payment costs in PKR</a>.</p>
+    </section>
+
+    <section class="guide-section" id="test">
+      <h2>Test checkout, refunds and reconciliation</h2>
+      <ol class="guide-checklist">
+        <li>Use the provider’s test environment if available. Check a successful payment, a failed or cancelled payment and the matching order status.</li>
+        <li>Check your refund workflow and the customer confirmation. Use the provider’s approved checkout or payment link so buyers can enter their payment details there.</li>
+        <li>For the first live settlement, match order numbers and provider transaction references to the statement. Check the fees and refunds, then match the statement total to the bank deposit.</li>
+      </ol>
+      <p>Use your actual fees and payout terms when working out what you need to budget. <a href="/guides/online-store-cost-pakistan/">Read the first-year cost guide</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

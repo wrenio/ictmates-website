@@ -1,0 +1,62 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-clothing-store-pakistan/';
+const title = 'How to Set Up an Online Clothing Store in Pakistan';
+const description = 'Launch a clothing store in Pakistan with product photos, size charts, variant stock, checkout tests and a clear exchange policy.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to set up an online clothing store in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Start with a small clothing collection. Give shoppers clear photos, fabric and fit details, and a way to choose the right size or colour. Track stock for each option and test delivery and exchange instructions before sharing the store.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#catalogue">First collection</a>
+      <a href="#size">Sizes and variants</a>
+      <a href="#checkout">Delivery and exchanges</a>
+      <a href="#launch">Launch</a>
+    </nav>
+
+    <section class="guide-section" id="catalogue">
+      <h2>Choose a collection you can keep in stock</h2>
+      <p>Pick a small group of products you can photograph, measure and replenish. Separate ready-to-wear items from unstitched pieces so shoppers know what arrives. For a set, list each included piece and identify any accessories shown for styling.</p>
+      <p>E-Bazar lists its three-piece embroidered suit under Unstitched Suits, names the chiffon and silk trouser in the title, and shows the item in a photo gallery. For ready-to-wear, the Outfitters shirts collection shows size and colour options. Open a listing to see the choices for that item. <a href="https://e-bazar.webstore.pk/products/premium-3-piece-heavy-embroidered-chiffon-suit-with-silk-trouser">E-Bazar product example</a> · <a href="https://outfitters.com.pk/collections/men-t-shirts-and-shirts">Outfitters shirts and size options</a>.</p>
+    </section>
+
+    <section class="guide-section" id="size">
+      <h2>Make size, colour and availability clear</h2>
+      <ul class="guide-checklist">
+        <li><strong>Size chart.</strong> Put it next to the size selector. Name the unit and say whether the numbers are body or garment measurements. Explain how each dimension is measured.</li>
+        <li><strong>Variant inventory.</strong> Record a SKU and quantity for each option you sell. For example, an ivory kurta in M and an ivory kurta in L are separate stock lines. Confirm the selected size and colour in the cart and order confirmation.</li>
+        <li><strong>Fabric and photos.</strong> Show the front, back and a close-up where possible. List fabric, care instructions and the included pieces using information you have checked. Show different colours with the right photos when you can.</li>
+      </ul>
+      <p>If you sell on WhatsApp too, record accepted chat orders against the same variant stock. <a href="/guides/online-store-order-management/">Use the stock and order workflow</a>.</p>
+    </section>
+
+    <section class="guide-section" id="checkout">
+      <h2>Test delivery and explain exchanges</h2>
+      <p>Show the full amount, including delivery and any cash-on-delivery charge, before checkout is confirmed. Explain how customers can request a size exchange, what condition you require, how many days they have, and who pays for postage. Keep the same instructions in the order confirmation and wherever the policy is published.</p>
+      <p>On a mobile phone, test a size or colour that is available and another that is sold out. If your store automatically books couriers, use a test environment or turn off automatic booking in an unpublished store before placing the test. Use an address you control, check the exact variant in the admin, cancel the order and confirm the stock is available again. <a href="/guides/cash-on-delivery-pakistan/">Set up cash on delivery</a> · <a href="/guides/ecommerce-payments-pakistan/">Compare payment options</a>.</p>
+    </section>
+
+    <section class="guide-section" id="launch">
+      <h2>Share the collection and improve the pages</h2>
+      <p>Send people to the product or collection featured in your post. Track the practical questions buyers ask about measurements, fabric and delivery. Put the answers on the relevant product pages and update your descriptions and photos as needed.</p>
+      <p><a href="/guides/instagram-whatsapp-online-store-pakistan/">Launch from Instagram and WhatsApp</a> · <a href="/guides/product-page-seo-pakistan/">Improve your product pages for search</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

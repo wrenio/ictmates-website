@@ -1,0 +1,68 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/product-page-seo-pakistan/';
+const title = 'Product Page SEO and AI Search for Pakistani Online Stores';
+const description = 'Improve product pages with descriptive titles, original copy, clear variants, useful image alt text and accurate product information for search.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Product page SEO and AI search for Pakistani online stores</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Make each product page answer the questions a shopper would ask before buying. Use a descriptive title, explain what arrives, show the selected price and availability, and make the page reachable through your catalogue. These basics also support discovery in Google’s AI search features.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#example">Product page example</a>
+      <a href="#information">Price and stock</a>
+      <a href="#discovery">Search and AI discovery</a>
+      <a href="#check">Weekly check</a>
+    </nav>
+
+    <section class="guide-section" id="example">
+      <h2>A product page example you can adapt</h2>
+      <p>E-Bazar’s unstitched suit page provides a real example. The suggestions below are sample edits based on the type of item shown. Check each description and image against the actual product before using it. <a href="https://e-bazar.webstore.pk/products/premium-3-piece-heavy-embroidered-chiffon-suit-with-silk-trouser">View the product page</a>.</p>
+      <dl class="guide-platforms">
+        <div><dt>Product title</dt><dd><strong>3-Piece Embroidered Chiffon Suit with Silk Trouser</strong>. Include the product type and the features that distinguish it.</dd></div>
+        <div><dt>Short description</dt><dd><strong>Unstitched three-piece suit with an embroidered chiffon shirt and silk trouser.</strong> Confirm and name the third piece in the full description. Add relevant fabric and care details when known.</dd></div>
+        <div><dt>Variants</dt><dd>If you sell multiple colours, give each an accurate name and show the price and availability for the chosen option. For an unstitched listing, make the format clear and only show size options if they apply.</dd></div>
+        <div><dt>Image alt text</dt><dd>For a photo that shows a black chiffon shirt with embroidery, try <strong>Black chiffon shirt with embroidered front</strong>. Describe what the particular image shows.</dd></div>
+      </dl>
+      <p>Give each product a concise, distinctive page title. Use words shoppers recognise, such as “unstitched,” “3-piece” or the fabric name, when they describe the item. In the description, include details from your measurements and customer questions. Use clear product photos and describe each informative image in its alt text. <a href="https://developers.google.com/search/docs/appearance/title-link">Google’s title guidance</a> · <a href="https://developers.google.com/search/docs/appearance/google-images">Google’s image guidance</a>.</p>
+    </section>
+
+    <section class="guide-section" id="information">
+      <h2>Keep price, variants and stock in agreement</h2>
+      <p>Show the PKR price, availability and the selected option near the purchase button. Check how the page handles sold-out variants. Where your platform provides Product structured data, make sure it describes the visible item and reflects the same price and availability. Test a representative product with Google’s Rich Results Test.</p>
+      <p>Product structured data can make eligible pages available for richer product results. Eligibility and appearance depend on Google. <a href="https://developers.google.com/search/docs/appearance/structured-data/product">Google’s product structured data guidance</a>.</p>
+    </section>
+
+    <section class="guide-section" id="discovery">
+      <h2>Make pages easy to find and understand</h2>
+      <ul class="guide-checklist">
+        <li>Link to products from their categories and from related pages when it helps shoppers. Open the links on your phone and make sure the product page loads.</li>
+        <li>Use headings and visible text for details such as size, material and what is included. Put answers near the buying decision. Describe product photos where the image adds information.</li>
+        <li>Check representative product URLs in Search Console if you have access. Investigate crawl or indexing issues and review which pages get impressions over time.</li>
+      </ul>
+      <p>For Google’s AI features, start with the same crawlable pages and useful product information you would prepare for Search. Google decides which pages appear in its results. <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central’s AI search guidance</a>.</p>
+    </section>
+
+    <section class="guide-section" id="check">
+      <h2>Review changes before publishing</h2>
+      <p>If you use AI to draft descriptions, compare the draft with the product and photographs. Remove any features, fabric claims, fits or guarantees you cannot confirm. Recheck high-traffic pages when price, availability or variant information changes.</p>
+      <p><a href="/guides/online-clothing-store-pakistan/">Build clearer clothing product pages</a> · <a href="/guides/online-store-order-management/">Keep product stock and orders in sync</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

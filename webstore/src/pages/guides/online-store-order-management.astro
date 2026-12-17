@@ -1,0 +1,69 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/online-store-order-management/';
+const title = 'How to Manage Online Store Stock and Orders';
+const description = 'Use one stock record for your website and WhatsApp orders. Reserve variants, handle cancellations and returned parcels, and reconcile stock with a worked example.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to manage online store stock and orders</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Use one stock record across your storefront and WhatsApp. Reserve the exact variant when you accept an order. Release it if the order is cancelled before dispatch, and inspect returned items before making them available again.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#stock">Stock record</a>
+      <a href="#example">Worked example</a>
+      <a href="#statuses">Order workflow</a>
+      <a href="#count">Stock count</a>
+    </nav>
+
+    <section class="guide-section" id="stock">
+      <h2>Keep one stock record for every variant</h2>
+      <p>Use your store admin if it supports recording manual orders. Otherwise keep a shared stock sheet and update the amount the website makes available when you accept a chat order. Assign each product or variant a SKU so staff use the same record.</p>
+      <p>Find out whether your store software reserves or deducts units when an order is placed, confirmed or paid. Test the actual behaviour. For online orders already reflected in the store count, record their status without deducting those units again.</p>
+    </section>
+
+    <section class="guide-section" id="example">
+      <h2>Worked example across the store and WhatsApp</h2>
+      <p>You start with 12 units of an ivory kurta in size M. Your store reserves 2 units for orders placed on the site. You accept a WhatsApp order for 3 more and update the same available-stock total.</p>
+      <dl class="guide-example">
+        <div><dt>Units available at the start</dt><dd>12</dd></div>
+        <div><dt>Available after reserving 2 store and 3 WhatsApp units</dt><dd>7</dd></div>
+        <div><dt>Available after the store releases one cancelled website unit</dt><dd>8</dd></div>
+      </dl>
+      <p>In this example, a one-unit website order is cancelled before dispatch and the store releases the unit automatically. If your system handles the release, check the result. If it does not, release it manually once. With none shipped, the 12 physical units now comprise 8 available and 4 reserved.</p>
+      <p>When you dispatch the 4 reserved units, record the shipment. In a separate stock sheet, reduce the physical count and clear the reservations. If your store already deducted them on order, check the shipment without manually deducting again.</p>
+    </section>
+
+    <section class="guide-section" id="statuses">
+      <h2>Use the same order workflow on both channels</h2>
+      <ol class="guide-checklist">
+        <li><strong>Record.</strong> Give each accepted order a reference. Record the channel, SKU, quantity, amount due in PKR and the payment and fulfilment status.</li>
+        <li><strong>Reserve.</strong> Check the available quantity. Reserve the exact SKU and adjust the store’s available quantity for a chat order before you promise the item to another customer.</li>
+        <li><strong>Dispatch.</strong> Check the physical item against the order. Record the tracking number and mark it dispatched. Keep payment status separate from dispatch status.</li>
+        <li><strong>Close.</strong> Match a payment or COD payout to the order. For an undelivered parcel, wait for the physically returned item and inspect it before restocking.</li>
+      </ol>
+      <p>Keep customer contact and address data in the order system with access limited to staff who need it. A stock sheet can use order references without duplicating personal information.</p>
+    </section>
+
+    <section class="guide-section" id="count">
+      <h2>Reconcile stock and orders at the end of the day</h2>
+      <p>Check accepted orders from the website and WhatsApp against your stock records. Count a few fast-selling variants and compare the totals with stock on hand, including reserved units still waiting to ship. Investigate differences before accepting more orders for that variant.</p>
+      <p>When you move to a new shop, reconcile the last batch of orders before importing the final stock. For daily delivery and payment checks, use the relevant guide. <a href="/guides/online-store-migration-pakistan/">Store migration checklist</a> · <a href="/guides/cash-on-delivery-pakistan/#payouts">COD payout reconciliation</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

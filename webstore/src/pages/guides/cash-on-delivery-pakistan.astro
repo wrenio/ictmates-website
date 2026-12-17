@@ -1,0 +1,81 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/cash-on-delivery-pakistan/';
+const title = 'How to Set Up Cash on Delivery in Pakistan';
+const description = 'Set up cash on delivery for your online store in Pakistan. Compare courier quotes, confirm orders, handle returned parcels and track COD payouts.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to set up cash on delivery in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">With cash on delivery (COD), the courier collects payment from the customer when the parcel arrives and pays you under your courier agreement. To offer COD in Pakistan, choose a courier that serves your customers’ areas, show the full amount due at checkout, and match each parcel to a courier payout or return.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#courier">Courier quotes</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#dispatch">Confirmation and dispatch</a>
+      <a href="#payouts">Payouts and returns</a>
+      <a href="#example">PKR example</a>
+    </nav>
+
+    <section class="guide-section" id="courier">
+      <h2>1. Compare cash-on-delivery courier quotes</h2>
+      <p>Give each courier the same details so you can compare quotes. Share your dispatch city, common destinations, packed weight and dimensions, typical order amount and expected monthly shipments. Ask for the terms in writing.</p>
+      <ul class="guide-checklist">
+        <li><strong>Coverage and booking.</strong> Check the areas you can serve, how you book a parcel and where you can drop it off or have it collected. Ask what information the courier needs to open your account.</li>
+        <li><strong>Full cost.</strong> Ask for delivery, COD collection and any surcharges. Ask what you pay after an unsuccessful delivery, including an extra attempt or return to sender.</li>
+        <li><strong>Settlement.</strong> Ask when payout is due, how charges are collected and whether the settlement statement lists individual tracking numbers and deductions.</li>
+      </ul>
+      <p>Leopards describes a drop-off Retail COD option for low-volume sellers. PostEx describes a COD service with an upfront payout option. Ask each courier which terms apply to your routes and account. <a href="https://ecom.leopardscourier.com/business/ecommerce-retail_cod">Leopards Retail COD</a> · <a href="https://postex.pk/cod">PostEx COD</a>.</p>
+    </section>
+
+    <section class="guide-section" id="checkout">
+      <h2>2. Show the total due on delivery</h2>
+      <p>Offer COD for destinations the courier serves. Show the product total, shipping fee and any COD charge you pass on before the customer places the order. The order confirmation should state the full amount due in Pakistani rupees. Collect the recipient’s name, reachable phone number, street address, area and city. A landmark can help when an address is hard to find.</p>
+      <p>Place a test order using an address you control. Check that the selected payment method, address and amount due match in the customer confirmation and your order record. If you also accept orders from social media, use the same checks there. <a href="/guides/instagram-whatsapp-online-store-pakistan/">Read the Instagram and WhatsApp launch guide</a>.</p>
+    </section>
+
+    <section class="guide-section" id="dispatch">
+      <h2>3. Confirm unclear orders and record the tracking number</h2>
+      <p>Use your usual customer contact channel to resolve incomplete addresses or unclear orders before handing over the parcel. Give the customer the order reference and amount due so they can spot a mistake before dispatch.</p>
+      <blockquote class="guide-message">Hi [first name], this is [store name] about order [order number]. Your total is Rs. [amount], including delivery, payable when the parcel arrives. Please confirm that [area], [city], is correct and that we can use this number for delivery. If anything needs changing, reply before we dispatch.</blockquote>
+      <p>When booking the parcel, enter the exact amount the courier should collect. Save the tracking number beside your store order number, update the order to dispatched and share the tracking details with the customer.</p>
+    </section>
+
+    <section class="guide-section" id="payouts">
+      <h2>4. Match delivered orders to payouts</h2>
+      <p>Keep one row per shipment with the store order number, tracking number, amount due, delivery status, courier charges, expected payout and actual payout. Use the courier statement to match tracking numbers, then check the deposit against the statement total. Flag delivered orders that are past the agreed payout date and unresolved differences in the amount paid.</p>
+      <p>Record failed deliveries and returns to sender separately. When a parcel comes back, check its condition before adding it back into stock. Record any outbound and return charges against the original order so you can track the cost of unsuccessful deliveries.</p>
+    </section>
+
+    <section class="guide-section" id="example">
+      <h2>What can one COD order cost in PKR?</h2>
+      <p>Suppose the customer owes Rs. 2,500 and the courier deducts delivery and collection fees from that amount. These figures are illustrative. Use your written quote for your own calculations.</p>
+      <dl class="guide-example">
+        <div><dt>Amount collected</dt><dd>Rs. 2,500</dd></div>
+        <div><dt>Outbound delivery charge</dt><dd>Rs. 180</dd></div>
+        <div><dt>COD collection fee</dt><dd>Rs. 40</dd></div>
+        <div><dt>Expected payout before any other deductions</dt><dd>Rs. 2,280</dd></div>
+      </dl>
+      <p>If that parcel is refused, there is no payment from the customer. If the courier bills Rs. 180 for the outbound shipment and Rs. 100 for the return, you pay Rs. 280 in courier charges. Add packaging and other costs separately. Plug your own costs into the calculator to estimate your store budget.</p>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-cost-calculator/">Estimate your costs in PKR <span aria-hidden="true">↗︎</span></a>
+        <a class="text-link" href="/guides/online-store-launch-checklist/">Get the store launch checklist <span aria-hidden="true">↗︎</span></a>
+      </div>
+    </section>
+  </article>
+</GuidesLayout>

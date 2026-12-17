@@ -1,0 +1,78 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/reduce-cod-returns-pakistan/';
+const title = 'How to Reduce COD Returns in Pakistan';
+const description = 'Reduce refused and undelivered COD parcels in Pakistan. Track return-to-origin reasons, confirm uncertain orders and calculate what failed deliveries cost.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to reduce COD returns in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Reduce failed cash-on-delivery orders by showing the full amount due before checkout, resolving address or order questions before dispatch, and following up while a parcel can still be delivered. Track the reason each parcel comes back so you can fix the most common problem first.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#measure">Measure returns</a>
+      <a href="#before-dispatch">Before dispatch</a>
+      <a href="#failed-attempt">After a failed attempt</a>
+      <a href="#cost">Cost example</a>
+    </nav>
+
+    <section class="guide-section" id="measure">
+      <h2>Start with your return-to-origin rate</h2>
+      <p>A return to origin (RTO) happens when an undelivered parcel is sent back to the seller. Customer refusals are one reason. An incomplete address, an unreachable recipient or a missed delivery attempt can also become a return. Keep these records separate from product exchanges and returns requested after delivery.</p>
+      <p>Start with COD parcels dispatched during one week. Wait until their outcomes are known, then divide the number returned undelivered by the number dispatched and multiply by 100. If 8 out of 100 were returned, your RTO rate for that group was 8%. Use the same rule for each group you compare.</p>
+      <p>Record the tracking number, dispatch date, destination, delivery outcome and return reason. Use the courier’s stated reason and add your own observation separately if a customer gives a different account. Group the results by reason first. Break them down by route or sales channel when you have enough orders to make the comparison meaningful.</p>
+    </section>
+
+    <section class="guide-section" id="before-dispatch">
+      <h2>Fix the problems you can see before dispatch</h2>
+      <ul class="guide-checklist">
+        <li><strong>Unexpected bill.</strong> Show the product, shipping and any COD charge before the order is placed. Repeat the total payable in the confirmation.</li>
+        <li><strong>Incomplete address.</strong> Check the city, area and street details. Ask for the missing part or a useful landmark before you create the label.</li>
+        <li><strong>Wrong item or duplicate order.</strong> Confirm unusual quantities, variants or duplicate orders with the buyer. Check the packed item against the order before handing it over.</li>
+        <li><strong>Buyer changes their mind.</strong> Tell customers how to cancel before dispatch so you can stop a parcel before incurring courier charges.</li>
+        <li><strong>Buyer unavailable.</strong> Send the tracking details and tell the buyer when to expect the parcel based on the courier’s estimate. Avoid promising a time slot the courier hasn’t confirmed.</li>
+      </ul>
+      <p>Confirm orders that have missing details or a clear reason for follow-up. For a message you can adapt, see the <a href="/guides/cash-on-delivery-pakistan/#dispatch">cash-on-delivery setup guide</a>.</p>
+    </section>
+
+    <section class="guide-section" id="failed-attempt">
+      <h2>Follow up while the parcel is still with the courier</h2>
+      <ol class="guide-checklist">
+        <li>Check failed attempts each dispatch day. Note the tracking number, reason and any deadline for requesting another attempt.</li>
+        <li>Ask the buyer if they still want the parcel. If they do, confirm the missing address details or the best way to reach them, then use the courier’s process to request another attempt.</li>
+        <li>When a parcel is coming back, record the reason and any fees. Check the item when it arrives before putting it back into stock.</li>
+      </ol>
+      <p>If missed attempts keep turning into returns on a route, ask your courier which delivery and reattempt options are available there. Compare that answer with another courier’s terms. <a href="/guides/ecommerce-courier-pakistan/">Use the courier quote checklist</a>.</p>
+    </section>
+
+    <section class="guide-section" id="cost">
+      <h2>What do failed COD deliveries cost?</h2>
+      <p>Suppose 8 parcels were returned and each incurred an outbound charge of Rs. 180 and a return charge of Rs. 100. These are illustrative figures. Check your own statement for the charges you actually paid.</p>
+      <dl class="guide-example">
+        <div><dt>Outbound charges on the 8 returned parcels</dt><dd>Rs. 1,440</dd></div>
+        <div><dt>Additional return charges on the 8 parcels</dt><dd>Rs. 800</dd></div>
+        <div><dt>Total courier charges on the returned parcels</dt><dd>Rs. 2,240</dd></div>
+      </dl>
+      <p>If you already include all outbound charges in your budget, add Rs. 800 for returns in this example. Add packaging or damage separately if you track the full cost of failed orders. In the calculator, use the percentage of parcels that actually incur a return fee, which can differ from your overall RTO rate.</p>
+      <p>For the next dispatch group, change one thing based on the most common reason and compare the results once those deliveries are settled.</p>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-cost-calculator/#delivery-example">Estimate delivery and returns in PKR</a>
+      </div>
+    </section>
+  </article>
+</GuidesLayout>

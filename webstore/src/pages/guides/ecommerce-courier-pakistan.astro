@@ -1,0 +1,68 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/ecommerce-courier-pakistan/';
+const title = 'How to Choose an Ecommerce Courier in Pakistan';
+const description = 'Compare ecommerce couriers in Pakistan by routes, pickup, COD payouts and return charges. Use a reusable quote checklist and a small shipment trial.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to choose an ecommerce courier in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Ask at least two couriers to quote for the same packed parcel and destinations. Compare coverage, pickup or drop-off, the complete shipping cost, cash-on-delivery (COD) payout terms and the process for failed deliveries. Then run a small trial on the routes your customers actually use.</p>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#shortlist">Courier shortlist</a>
+      <a href="#quote">Quote checklist</a>
+      <a href="#trial">Shipment trial</a>
+    </nav>
+
+    <section class="guide-section" id="shortlist">
+      <h2>Shortlist services that fit how you ship</h2>
+      <p>Start with one local route, one regular intercity route and any hard-to-serve area you expect to ship to. Send each provider the same dispatch address and destinations, with the weight and dimensions of your packed item. If you send only a few parcels, check whether you can start at a counter. If you dispatch daily, ask about pickup times and the merchant portal.</p>
+      <p>Use these four providers as a starting point for your own shortlist.</p>
+      <ul class="guide-checklist">
+        <li><strong>Leopards.</strong> Retail COD offers counter booking for low-volume sellers. Ask where you can book it near you and what a shipment on your route costs. <a href="https://ecom.leopardscourier.com/business/ecommerce-retail_cod">Leopards Retail COD</a>.</li>
+        <li><strong>TCS.</strong> TCS lists Retail COD under its ecommerce services. Ask which service suits your dispatch volume. <a href="https://www.tcsexpress.com/ecom-solution">TCS ecommerce services</a>.</li>
+        <li><strong>PostEx.</strong> Its COD service describes an upfront payout option. Ask about eligibility, total fees, and what happens to the payout if a parcel comes back. <a href="https://postex.pk/cod">PostEx COD</a>.</li>
+        <li><strong>Pakistan Post.</strong> Check the Urgent Mail Service Cash on Delivery (UMS-COD) information and confirm which office handles your shipment, what it accepts and how settlement works. <a href="https://www.pakpost.gov.pk/cod_rates.php">Pakistan Post UMS-COD</a>.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" id="quote">
+      <h2>Copy this checklist when requesting a quote</h2>
+      <p>Give each provider your dispatch city and pickup area, destination areas, actual packed weight and dimensions, typical amount to collect in PKR, and expected parcels per month. Ask for the answers in writing and save the quote date and service name.</p>
+      <ul class="guide-checklist">
+        <li><strong>Routes and handoff.</strong> Which cities or areas can you serve? What is the cutoff for drop-off or pickup and the usual delivery window for each route?</li>
+        <li><strong>Shipping rate.</strong> What is the total outbound charge for this shipment? How do you use actual and dimensional weight? Which surcharges or minimum charges apply?</li>
+        <li><strong>COD collection and payout.</strong> What does it cost to collect this order amount? When does the payout clock start, how are charges collected, and can you share a sample settlement statement with personal details removed?</li>
+        <li><strong>Failed delivery.</strong> How do you notify me about a failed attempt? How do I request another attempt? What charges apply if the parcel comes back?</li>
+        <li><strong>Exceptions and support.</strong> Which items are restricted? How do I raise a missing or damaged parcel claim, and what evidence and deadlines apply?</li>
+      </ul>
+      <p>Compare the total for a successful delivery and the total for a failed delivery. Estimate how many parcels would incur a return fee under each quote. <a href="/guides/online-store-cost-calculator/#delivery-example">Estimate the monthly cost in PKR</a>.</p>
+    </section>
+
+    <section class="guide-section" id="trial">
+      <h2>Test the courier from dispatch to payout</h2>
+      <ol class="guide-checklist">
+        <li>Use a few representative shipments. Record the route, quoted cost, booking time and tracking number for each parcel.</li>
+        <li>Check whether tracking is easy for customers to use. Record delivery time and how issues are handled if a shipment is delayed or a buyer is unavailable.</li>
+        <li>Match the statement to the bank deposit. Compare actual charges and payout dates with the written terms. If a delivery fails during the trial, record how the courier handles it.</li>
+      </ol>
+      <p>Choose the service that covers your regular routes and gives you terms you can work with. If a courier performs well on one route and poorly on another, you can use different providers where the extra administration is worth it. <a href="/guides/reduce-cod-returns-pakistan/">Track why COD parcels come back</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

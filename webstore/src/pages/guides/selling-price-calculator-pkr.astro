@@ -1,0 +1,194 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/selling-price-calculator-pkr/';
+const shareUrl = new URL(path, Astro.site).href;
+const groups: { title: string; help: string; fields: { name: string; label: string; value: number; percent?: boolean }[] }[] = [
+  {
+    title: 'Product and dispatch costs',
+    help: 'Use one product or bundle. Packaging, courier and ads are costs per dispatch, including parcels that come back.',
+    fields: [
+      { name: 'productCost', label: 'Product cost per kept order (PKR)', value: 900 },
+      { name: 'packaging', label: 'Packaging per dispatch (PKR)', value: 35 },
+      { name: 'outbound', label: 'Outbound delivery per dispatch (PKR)', value: 180 },
+      { name: 'ads', label: 'Ads and other costs per dispatch (PKR)', value: 0 },
+      { name: 'failedRate', label: 'Failed or fully refunded orders (% of dispatches)', value: 10, percent: true },
+      { name: 'extraReturn', label: 'Extra cost per failed or refunded order (PKR)', value: 100 },
+    ],
+  },
+  {
+    title: 'Fees and delivery charged',
+    help: 'Enter fees for orders customers keep. The percentage fee applies to the discounted item price plus any delivery charge collected.',
+    fields: [
+      { name: 'flatFee', label: 'Flat fee per kept order (PKR)', value: 15 },
+      { name: 'feeRate', label: 'Fee on amount collected (%)', value: 2, percent: true },
+      { name: 'deliveryCollected', label: 'Delivery collected per kept order (PKR)', value: 0 },
+    ],
+  },
+  {
+    title: 'Price, discount and margin',
+    help: 'Set the discount on the item price and a target margin as a share of the total amount collected.',
+    fields: [
+      { name: 'listPrice', label: 'Your current or planned list price (PKR)', value: 1600 },
+      { name: 'discount', label: 'Planned item discount (%)', value: 10, percent: true },
+      { name: 'margin', label: 'Target contribution margin (%)', value: 20, percent: true },
+    ],
+  },
+];
+---
+<GuidesLayout
+  title="Selling Price Calculator in PKR"
+  description="Calculate a break-even selling price, target list price and margin in PKR. Test discounts, delivery costs, payment fees and failed cash-on-delivery orders."
+  {path}
+>
+  <div class="wrap calculator-page">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>Selling price calculator <em>in PKR</em></h1>
+      <p class="intro">Find the price that covers your order costs and see what you keep after a discount. Start with the kurta example or enter your own figures. <a href="/guides/product-pricing-pakistan/">Read the product pricing guide</a>.</p>
+    </header>
+
+    <div class="calculator-grid">
+      <form class="cost-form" id="selling-price-form" autocomplete="off" hidden>
+        {groups.map(({ title, help, fields }, index) => (
+          <fieldset aria-describedby={`price-help-${index}`}>
+            <legend>{title}</legend>
+            <p id={`price-help-${index}`}>{help}</p>
+            <div class="cost-fields">
+              {fields.map(({ name, label, value, percent }) => (
+                <label for={name}>{label}
+                  <input id={name} name={name} type="number" step="0.01" min="0" max={percent ? 99.99 : 99999999.99} inputmode="decimal" {value} required />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <div class="cost-actions">
+          <button class="button" type="submit">Calculate price</button>
+          <button class="guide-link-button" type="reset">Reset to example</button>
+        </div>
+      </form>
+
+      <aside class="cost-result" aria-labelledby="price-result-title">
+        <h2 id="price-result-title" tabindex="-1">Your price estimate</h2>
+        <p class="cost-feedback" id="price-feedback" role="status"></p>
+        <dl id="price-results">
+          <div class="cost-total"><dt>Minimum list price for target margin at planned discount</dt><dd id="target-price">PKR 1,660</dd></div>
+          <div><dt>Break-even list price at planned discount</dt><dd id="break-even-list">PKR 1,321</dd></div>
+          <div><dt>Break-even item price after discount, excluding delivery</dt><dd id="break-even">PKR 1,189</dd></div>
+          <div><dt>Cost per kept order before percentage fee</dt><dd id="kept-cost">PKR 1,165</dd></div>
+          <div><dt>Item price after discount at your list price</dt><dd id="discounted-price">PKR 1,440</dd></div>
+          <div><dt>Contribution per kept order at your list price</dt><dd id="contribution">PKR 246.20</dd></div>
+          <div><dt>Contribution margin at your list price</dt><dd id="actual-margin">17.1%</dd></div>
+        </dl>
+        <p class="cost-note">Enter figures excluding any sales tax you collect and remit. The estimate leaves out tax withholding, fixed overhead, exchanges and partial refunds. Minimum prices round up to whole rupees.</p>
+        <noscript><p>These are the example results. Enable JavaScript to enter your own figures or use the formulas below.</p></noscript>
+        <button class="button outline" type="button" id="copy-price-link" hidden>Copy calculator link</button>
+        <p class="cost-feedback" id="copy-price-feedback" role="status"></p>
+      </aside>
+    </div>
+
+    <section class="guide-section calculator-method" aria-labelledby="price-method">
+      <h2 id="price-method">How the selling price calculator works</h2>
+      <p><strong>Cost per kept order</strong> includes the product cost, flat fee and a share of dispatch and return costs. A kept order is a paid order the customer doesn’t return. Add only extra costs for failed or fully refunded orders, such as a return label, damage or nonrefundable fees. The outbound charge already counts for every dispatch.</p>
+      <p>For example, if 10 of 100 dispatches fail, divide the cost of all 100 dispatches plus the extra costs from the 10 failures by the 90 kept orders. Add product cost and the flat fee per kept order.</p>
+      <p><strong>Break-even item price</strong> = cost per kept order ÷ (1 − percentage fee rate) − collected delivery. <strong>Target list price</strong> = (cost per kept order ÷ (1 − percentage fee rate − target margin) − collected delivery) ÷ (1 − discount rate). Use decimals for percentages. If collected delivery already covers the required amount, the calculated minimum item price is zero.</p>
+      <p><strong>Contribution per kept order</strong> = discounted item price + collected delivery − percentage fee − cost per kept order. Margin is contribution divided by the amount collected. To compare rates with different fee bases, run separate estimates using an effective fee rate for each channel: divide its percentage-based fees by the total customer payment at the checkout price you are testing. Recheck that rate if the price or delivery charge changes.</p>
+      <p><a href="/guides/product-pricing-pakistan/#example">See the worked clothing example</a> · <a href="/guides/online-store-cost-calculator/">Estimate your first-year store budget</a>.</p>
+      <p>Share or cite this tool at <a id="price-share-link" href={shareUrl}>webstore.pk{path}</a>.</p>
+    </section>
+  </div>
+</GuidesLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#selling-price-form')!;
+  const feedback = document.querySelector<HTMLElement>('#price-feedback')!;
+  const resultTitle = document.querySelector<HTMLElement>('#price-result-title')!;
+  const resultList = document.querySelector<HTMLElement>('#price-results')!;
+  const money = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 2 });
+  const decimals = new Intl.NumberFormat('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const percent = new Intl.NumberFormat('en-PK', { style: 'percent', maximumFractionDigits: 1 });
+  const formatMoney = (amount: number | bigint) => `PKR ${money.format(amount)}`;
+  const read = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).valueAsNumber;
+  const readHundredths = (name: string) => Math.round(read(name) * 100);
+
+  function calculate(announce = true) {
+    resultList.hidden = !form.checkValidity();
+    if (resultList.hidden) {
+      feedback.textContent = 'Enter a valid figure in each field to see a price estimate.';
+      return;
+    }
+
+    const fee = readHundredths('feeRate');
+    const margin = readHundredths('margin');
+    const discount = readHundredths('discount');
+    const failed = readHundredths('failedRate');
+    const keptShare = 10000 - failed;
+    const delivery = readHundredths('deliveryCollected');
+    const dispatch = readHundredths('packaging') + readHundredths('outbound') + readHundredths('ads');
+    const keptCostNumerator = (readHundredths('productCost') + readHundredths('flatFee')) * keptShare
+      + dispatch * 10000 + readHundredths('extraReturn') * failed;
+    const keptCost = keptCostNumerator / keptShare / 100;
+    const discounted = read('listPrice') * (10000 - discount) / 10000;
+    const collected = discounted + delivery / 100;
+    const contribution = collected * (10000 - fee) / 10000 - keptCost;
+
+    function minimumItemPrice(remainingShare: number, priceAfterDiscountShare: number) {
+      // Round the exact price up in rupees without floating-point errors at whole rupees.
+      const adjustedShare = BigInt(keptShare) * BigInt(remainingShare);
+      const requiredItemCents = BigInt(keptCostNumerator) * 10000n - BigInt(delivery) * adjustedShare;
+      if (requiredItemCents <= 0n) return 0n;
+
+      const numerator = requiredItemCents * 10000n;
+      const denominator = adjustedShare * BigInt(priceAfterDiscountShare) * 100n;
+      return (numerator + denominator - 1n) / denominator;
+    }
+
+    const breakEven = minimumItemPrice(10000 - fee, 10000);
+    const targetShare = 10000 - fee - margin;
+    const targetPrice = targetShare > 0 ? minimumItemPrice(targetShare, 10000 - discount) : null;
+
+    const results = {
+      'target-price': targetPrice === null ? 'Unavailable' : formatMoney(targetPrice),
+      'break-even-list': formatMoney(minimumItemPrice(10000 - fee, 10000 - discount)),
+      'break-even': formatMoney(breakEven),
+      'kept-cost': formatMoney(keptCost),
+      'discounted-price': formatMoney(discounted),
+      'contribution': `PKR ${decimals.format(contribution)}`,
+      'actual-margin': collected > 0 ? percent.format(contribution / collected) : 'No revenue',
+    };
+    for (const [id, value] of Object.entries(results)) {
+      document.getElementById(id)!.textContent = value;
+    }
+
+    feedback.textContent = targetPrice === null
+      ? 'Enter a fee and target margin that add up to less than 100%.'
+      : announce ? `Estimate updated. Target list price ${results['target-price']}. Break-even list price ${results['break-even-list']}.` : '';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    calculate();
+    resultTitle.focus();
+  });
+  form.addEventListener('input', () => {
+    const message = 'Inputs changed. Select Calculate price to update the estimate.';
+    if (feedback.textContent !== message) feedback.textContent = message;
+  });
+  form.addEventListener('reset', () => setTimeout(() => calculate(), 0));
+  form.hidden = false;
+  calculate(false);
+
+  const copy = document.querySelector<HTMLButtonElement>('#copy-price-link')!;
+  const link = document.querySelector<HTMLAnchorElement>('#price-share-link')!;
+  const copyFeedback = document.querySelector<HTMLElement>('#copy-price-feedback')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      copyFeedback.textContent = 'Calculator link copied.';
+    } catch {
+      copyFeedback.textContent = `Copy this link to share: ${link.href}`;
+    }
+  });
+  copy.hidden = false;
+</script>

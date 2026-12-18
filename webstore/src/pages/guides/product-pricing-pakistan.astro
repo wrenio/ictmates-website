@@ -1,0 +1,78 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+
+const path = '/guides/product-pricing-pakistan/';
+const title = 'How to Price Products for Online Selling in Pakistan';
+const description = 'Set a selling price in PKR using product cost, delivery, cash-on-delivery returns and fees. See a worked clothing example and test a discount.';
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-PK',
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">← All guides</a>
+      <h1>How to price products for online selling in Pakistan</h1>
+      <p class="guide-byline">By ICT Mates</p>
+      <p class="intro">Start with what it costs to fulfil an order and set aside enough to cover parcels that come back. Work out the price that covers those costs, then test how much you would keep after a discount.</p>
+      <a class="button" href="/guides/selling-price-calculator-pkr/">Calculate your selling price in PKR</a>
+    </header>
+
+    <nav class="guide-contents" aria-label="In this guide">
+      <a href="#costs">Order costs</a>
+      <a href="#formula">Selling price formula</a>
+      <a href="#example">Clothing example</a>
+      <a href="#review">Review your price</a>
+    </nav>
+
+    <section class="guide-section" id="costs">
+      <h2>Work out what each kept order costs</h2>
+      <p>Start with one product and one sales channel. A kept order is a paid order the customer doesn’t return. Use figures from your purchase invoices, courier statements, checkout fee schedules and ads account.</p>
+      <ul class="guide-checklist">
+        <li><strong>Product cost.</strong> Use what it costs to have one sellable item in stock, including a share of inbound freight. For a bundle, add the cost of each item in it.</li>
+        <li><strong>Costs on every dispatch.</strong> Include packaging, the outbound courier charge you pay and any advertising or other variable costs you allocate per parcel dispatched. Record any delivery charge you collect from customers separately.</li>
+        <li><strong>Costs when a parcel comes back.</strong> Include additional return freight, nonrefundable fees and an allowance for damage or stock you can’t resell. If a refused cash-on-delivery parcel comes back in sellable condition, put the product back into stock. The dispatch and return costs still count.</li>
+        <li><strong>Fees on kept orders.</strong> Separate flat fees in rupees from percentage fees. Check what each percentage applies to, especially if you charge separately for delivery or sell through a marketplace.</li>
+      </ul>
+      <p>Use your actual quotes and records. <a href="/guides/ecommerce-courier-pakistan/">Compare courier quotes</a> and <a href="/guides/ecommerce-payments-pakistan/">check online payment options</a>.</p>
+    </section>
+
+    <section class="guide-section" id="formula">
+      <h2>Calculate a break-even and target price</h2>
+      <p><strong>Cost per kept order</strong> = product cost + flat fee on a kept order + (cost per dispatch + failed or refunded share × extra cost per failed or refunded order) ÷ kept share. For a 10% failed share, use 0.10 for the failed share and 0.90 for the kept share.</p>
+      <p><strong>Target amount to collect</strong> = cost per kept order ÷ (1 − percentage fee rate − target margin). For break-even, set the target margin to zero. This formula assumes the percentage fee applies to the discounted item price plus any delivery charge you collect.</p>
+      <p><strong>Minimum list price</strong> = (target amount to collect − delivery charge collected) ÷ (1 − planned discount rate). Round up to the next whole rupee when needed. For example, divide by 0.90 to make room for a 10% item discount. If the delivery charge already covers the target amount, the calculated minimum item price is zero.</p>
+      <p>Margin is the share of the amount collected that remains after the costs above. At PKR 1,000 collected and PKR 800 in costs, the margin is 20% and the markup on cost is 25%.</p>
+    </section>
+
+    <section class="guide-section" id="example">
+      <h2>Worked example for a clothing seller</h2>
+      <p>Suppose a seller lists a kurta at PKR 1,600 and runs a 10% discount with delivery included. The figures below are illustrative. Start with your own quotes and use the same assumptions when comparing prices.</p>
+      <dl class="guide-example">
+        <div><dt>Product cost</dt><dd>PKR 900</dd></div>
+        <div><dt>Packaging and courier per dispatch</dt><dd>PKR 35 + PKR 180</dd></div>
+        <div><dt>Failed deliveries and extra cost per return</dt><dd>10% × PKR 100</dd></div>
+        <div><dt>Fees on a kept order</dt><dd>PKR 15 + 2% of the amount collected</dd></div>
+        <div><dt>Cost per kept order before the 2% fee</dt><dd>PKR 1,165</dd></div>
+        <div><dt>Contribution after the 10% discount</dt><dd>PKR 246.20 per kept order</dd></div>
+      </dl>
+      <p>Think of 100 dispatches and 90 kept orders. The seller spends PKR 21,500 on packaging and outbound courier charges, plus PKR 1,000 on returns. Spread across 90 kept orders, that is PKR 250 per sale. Add the PKR 900 product cost and PKR 15 flat fee to get PKR 1,165.</p>
+      <p>The customer pays PKR 1,440 after the discount. The 2% fee costs PKR 28.80, leaving PKR 246.20 after the modelled costs, a 17.1% contribution margin. The break-even item price is PKR 1,189 after the discount, which takes a list price of at least PKR 1,321. To keep a 20% margin while offering 10% off, the seller needs a list price of at least <strong>PKR 1,660</strong>.</p>
+      <p><a href="/guides/selling-price-calculator-pkr/">Open the calculator with these example values</a>.</p>
+    </section>
+
+    <section class="guide-section" id="review">
+      <h2>Review the price before running a promotion</h2>
+      <p>Compare the full checkout price, including delivery, for similar items. Run a second calculation with a higher failed-delivery rate or courier quote. If the planned price falls below break-even in that scenario, see what changes when you reduce the discount, charge for delivery or lower your fulfilment costs.</p>
+      <p>Use contribution per kept order to see how much is left to cover fixed costs such as rent, salaries and your store subscription. For example, with PKR 246.20 per kept order, the seller would need 41 kept orders to cover PKR 10,000 in monthly fixed costs. Enter figures excluding any sales tax you collect and remit. Budget separately for tax withholding, size exchanges and partial refunds, and update your assumptions as dispatch and payout records come in.</p>
+      <p><a href="/guides/online-store-cost-calculator/">Estimate your first-year store budget</a> · <a href="/guides/reduce-cod-returns-pakistan/">Track and reduce COD returns</a> · <a href="/guides/online-clothing-store-pakistan/">Set up an online clothing store</a>.</p>
+    </section>
+  </article>
+</GuidesLayout>

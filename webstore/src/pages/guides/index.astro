@@ -13,6 +13,7 @@ import GuidesLayout from '../../layouts/GuidesLayout.astro';
       <a href="#start">Plan and launch</a>
       <a href="#payments">Delivery and payments</a>
       <a href="#run">Run and grow your store</a>
+      <a href="#more-guides">More guides and tools</a>
     </nav>
   </section>
   <section class="wrap guide-category" id="start" aria-labelledby="start-heading">
@@ -113,9 +114,54 @@ import GuidesLayout from '../../layouts/GuidesLayout.astro';
       </article>
     </div>
   </section>
+  <section class="wrap guide-category" id="more-guides" aria-labelledby="more-guides-heading">
+    <h2 id="more-guides-heading">More guides and tools</h2>
+    <div class="guides-grid topic-guide-lists">
+      <article class="guides-card">
+        <h3>Shipping, returns and sales</h3>
+        <ul>
+          <li><a class="text-link" href="/guides/cod-payout-reconciliation-pakistan/">COD payout reconciliation and tracker</a></li>
+          <li><a class="text-link" href="/guides/return-exchange-policy-pakistan/">Online store returns and exchange policy template</a></li>
+          <li><a class="text-link" href="/guides/free-shipping-threshold-pakistan/">Free-shipping threshold and worksheet</a></li>
+          <li><a class="text-link" href="/guides/abandoned-checkout-whatsapp/">Recover abandoned checkouts with WhatsApp</a></li>
+        </ul>
+      </article>
+      <article class="guides-card">
+        <h3>Store setup and search</h3>
+        <ul>
+          <li><a class="text-link" href="/guides/shopify-store-setup-pakistan/">Set up Shopify in Pakistan</a></li>
+          <li><a class="text-link" href="/guides/woocommerce-webshop-setup-pakistan/">Set up a WooCommerce webshop in Pakistan</a></li>
+          <li><a class="text-link" href="/guides/ecommerce-product-page-indexing/">Get ecommerce product pages indexed</a></li>
+          <li><a class="text-link" href="/guides/ga4-ecommerce-checkout-tracking/">Track sales and checkout drop-offs with GA4</a></li>
+          <li><a class="text-link" href="/guides/google-merchant-center-pakistan/">Google Merchant Center for Pakistani sellers</a></li>
+        </ul>
+      </article>
+      <article class="guides-card">
+        <h3>Products and promotions</h3>
+        <ul>
+          <li><a class="text-link" href="/guides/product-photography-phone/">Take product photos with a phone</a></li>
+          <li><a class="text-link" href="/guides/product-bundle-pricing-pkr/">Price bundles and quantity discounts in PKR</a></li>
+          <li><a class="text-link" href="/guides/made-to-order-online-pakistan/">Sell custom and made-to-order products</a></li>
+          <li><a class="text-link" href="/guides/ramadan-eid-ecommerce-checklist-pakistan/">Ramadan and Eid ecommerce checklist</a></li>
+          <li><a class="text-link" href="/guides/online-cosmetics-store-pakistan/">Set up an online cosmetics store</a></li>
+        </ul>
+      </article>
+      <article class="guides-card urdu-guides-card" lang="ur-PK" dir="rtl">
+        <h3>اردو گائیڈز</h3>
+        <ul>
+          <li><a class="text-link" href="/ur/guides/online-store-launch/" hreflang="ur-PK">پاکستان میں آن لائن اسٹور شروع کریں</a></li>
+          <li><a class="text-link" href="/ur/guides/cash-on-delivery/" hreflang="ur-PK">کیش آن ڈیلیوری شروع کریں</a></li>
+          <li><a class="text-link" href="/ur/guides/product-pricing/" hreflang="ur-PK">آن لائن فروخت کے لیے مصنوعات کی قیمت مقرر کریں</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
 </GuidesLayout>
 
 <style>
   .guide-category { margin-bottom: 42px; }
   .guide-category > h2 { margin-bottom: 18px; }
+  .topic-guide-lists ul { padding-inline-start: 1.3em; margin: 0; }
+  .topic-guide-lists li + li { margin-top: 8px; }
+  .urdu-guides-card { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Urdu Typesetting', 'Segoe UI', Tahoma, sans-serif; line-height: 1.9; }
 </style>

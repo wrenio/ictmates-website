@@ -1,0 +1,70 @@
+---
+import GuidesLayout from './GuidesLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    published: string;
+    locale?: 'en-PK' | 'ur-PK';
+    alternatePath?: string;
+    sections: { id: string; label: string }[];
+  };
+}
+
+const { title, description, published, locale = 'en-PK', alternatePath, sections } = Astro.props.frontmatter;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isUrdu = locale === 'ur-PK';
+const alternate = alternatePath
+  ? { locale: isUrdu ? 'en-PK' as const : 'ur-PK' as const, path: alternatePath }
+  : undefined;
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(published));
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: locale,
+  datePublished: published,
+  mainEntityOfPage: new URL(path, Astro.site).href,
+  author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
+  publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
+};
+---
+<GuidesLayout {title} {description} {path} {article} {locale} {alternate}>
+  <article class="wrap guide-article">
+    <header class="guide-heading">
+      <a class="text-link guide-back" href="/guides/">{isUrdu ? 'تمام گائیڈز' : '← All guides'}</a>
+      <h1>{title}</h1>
+      <p class="guide-byline">{isUrdu ? 'تحریر' : 'By'} <bdi>ICT Mates</bdi> · <time datetime={published}>{date}</time></p>
+      <p class="intro">{description}</p>
+      {alternate && (
+        <a class="text-link" href={alternate.path} hreflang={alternate.locale} lang={alternate.locale} dir={isUrdu ? 'ltr' : 'rtl'}>
+          {isUrdu ? 'Read in English' : 'اردو میں پڑھیں'}
+        </a>
+      )}
+    </header>
+    <nav class="guide-contents" aria-label={isUrdu ? 'اس گائیڈ میں' : 'In this guide'}>
+      {sections.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+    <div class="guide-section editorial-copy">
+      <slot />
+    </div>
+  </article>
+</GuidesLayout>
+
+<style>
+  .editorial-copy :global(h2) { margin-top: 42px; scroll-margin-top: 96px; }
+  .editorial-copy :global(h2:first-child) { margin-top: 0; }
+  .editorial-copy :global(h3) { margin-top: 24px; }
+  .editorial-copy :global(ul), .editorial-copy :global(ol) { padding-inline-start: 1.4em; color: var(--muted); }
+  .editorial-copy :global(li) { margin-block: 8px; }
+  .editorial-copy :global(a) { overflow-wrap: anywhere; }
+  .editorial-copy :global(blockquote) {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-inline-start: 4px solid var(--teal);
+    background: #e8f6f5;
+  }
+  .editorial-copy :global(blockquote p) { margin: 0; }
+</style>

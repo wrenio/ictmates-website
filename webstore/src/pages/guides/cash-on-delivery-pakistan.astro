@@ -15,13 +15,14 @@ const article = {
   publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
 };
 ---
-<GuidesLayout {title} {description} {path} {article}>
+<GuidesLayout {title} {description} {path} {article} alternate={{ locale: 'ur-PK', path: '/ur/guides/cash-on-delivery/' }}>
   <article class="wrap guide-article">
     <header class="guide-heading">
       <a class="text-link guide-back" href="/guides/">← All guides</a>
       <h1>How to set up cash on delivery in Pakistan</h1>
       <p class="guide-byline">By ICT Mates</p>
       <p class="intro">With cash on delivery (COD), the courier collects payment from the customer when the parcel arrives and pays you under your courier agreement. To offer COD in Pakistan, choose a courier that serves your customers’ areas, show the full amount due at checkout, and match each parcel to a courier payout or return.</p>
+      <a class="text-link" href="/ur/guides/cash-on-delivery/" lang="ur-PK" dir="rtl" hreflang="ur-PK">اردو میں پڑھیں</a>
     </header>
 
     <nav class="guide-contents" aria-label="In this guide">
@@ -60,6 +61,7 @@ const article = {
       <h2>4. Match delivered orders to payouts</h2>
       <p>Keep one row per shipment with the store order number, tracking number, amount due, delivery status, courier charges, expected payout and actual payout. Use the courier statement to match tracking numbers, then check the deposit against the statement total. Flag delivered orders that are past the agreed payout date and unresolved differences in the amount paid.</p>
       <p>Record failed deliveries and returns to sender separately. When a parcel comes back, check its condition before adding it back into stock. Record any outbound and return charges against the original order so you can track the cost of unsuccessful deliveries.</p>
+      <p>For a worked batch and downloadable spreadsheets, see the <a href="/guides/cod-payout-reconciliation-pakistan/">COD payout reconciliation guide</a>.</p>
     </section>
 
     <section class="guide-section" id="example">

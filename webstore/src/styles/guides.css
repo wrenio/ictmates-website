@@ -127,6 +127,32 @@
   background: #e8f6f5;
 }
 .launch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.guides-card .launch-actions { margin-top: auto; }
+
+html:lang(ur) body,
+:lang(ur):is(h1, h2, .text-link, .button) {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Urdu Typesetting', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html:lang(ur) :is(.guide-heading h1, .guide-section h2) {
+  letter-spacing: normal;
+  line-height: 1.65;
+}
+
+html:lang(ur) :is(.intro, .guide-section p, .guide-checklist) { line-height: 2; }
+
+html:lang(ur) .guides-footer nav {
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+
+@media (min-width: 901px) {
+  html:lang(ur) .header-menu > .button {
+    margin-left: 0;
+    margin-inline-start: auto;
+  }
+}
+
 .launch-print { cursor: pointer; }
 .launch-print[hidden] { display: none; }
 .launch-checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

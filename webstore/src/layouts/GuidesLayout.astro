@@ -5,20 +5,25 @@ import '../styles/global.css';
 import '../styles/webstore.css';
 import '../styles/guides.css';
 
+type GuideLocale = 'en-PK' | 'ur-PK';
+
 interface Props {
   title: string;
   description: string;
   path: string;
   article?: Record<string, unknown>;
+  locale?: GuideLocale;
+  alternate?: { locale: GuideLocale; path: string };
 }
 
-const { title, description, path, article } = Astro.props;
+const { title, description, path, article, locale = 'en-PK', alternate } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 const pageTitle = `${title} | WebStore.pk`;
 const isIndex = path === '/guides/';
+const isUrdu = locale === 'ur-PK';
 ---
 <!doctype html>
-<html lang="en-PK">
+<html lang={locale} dir={isUrdu ? 'rtl' : undefined}>
   <head>
     <GoogleTagManager />
     <meta charset="utf-8" />
@@ -26,6 +31,12 @@ const isIndex = path === '/guides/';
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternate && (
+      <>
+        <link rel="alternate" hreflang={locale} href={canonical} />
+        <link rel="alternate" hreflang={alternate.locale} href={new URL(alternate.path, Astro.site).href} />
+      </>
+    )}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#101b8e" />
     <meta property="og:title" content={pageTitle} />
@@ -36,33 +47,33 @@ const isIndex = path === '/guides/';
     {article && <script type="application/ld+json" set:html={JSON.stringify(article).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{isUrdu ? 'براہِ راست مضمون پر جائیں' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="header wrap">
-        <a class="logo" href="/" aria-label="WebStore.pk home"><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" /></a>
-        <button class="menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false">Menu</button>
+        <a class="logo" href="/" aria-label={isUrdu ? 'WebStore.pk کا مرکزی صفحہ' : 'WebStore.pk home'}><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" /></a>
+        <button class="menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false">{isUrdu ? 'مینو' : 'Menu'}</button>
         <div class="header-menu" id="header-menu">
-          <nav aria-label="Main navigation">
-            <a href="/">Home</a>
-            <a href="/pricing/" aria-current={path === '/pricing/' ? 'page' : undefined}>Pricing</a>
-            <a href="/why-wrenio/">Compare webshops</a>
-            <a href="/guides/" aria-current={isIndex ? 'page' : undefined}>Guides</a>
+          <nav aria-label={isUrdu ? 'مرکزی مینو' : 'Main navigation'}>
+            <a href="/">{isUrdu ? 'مرکزی صفحہ' : 'Home'}</a>
+            <a href="/pricing/" aria-current={path === '/pricing/' ? 'page' : undefined}>{isUrdu ? 'قیمتیں' : 'Pricing'}</a>
+            <a href="/why-wrenio/">{isUrdu ? 'آن لائن اسٹورز کا موازنہ' : 'Compare webshops'}</a>
+            <a href="/guides/" aria-current={isIndex ? 'page' : undefined}>{isUrdu ? 'تمام گائیڈز' : 'Guides'}</a>
           </nav>
-          <a class="button small" href="/#contact">Ask for a walkthrough <span aria-hidden="true">↗︎</span></a>
+          <a class="button small" href="/#contact">{isUrdu ? 'ڈیمو کی درخواست کریں' : 'Ask for a walkthrough'} <span aria-hidden="true">↗︎</span></a>
         </div>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap footer guides-footer">
       <a class="logo" href="/" aria-label="WebStore.pk home"><img src="/webstore-logo.webp" alt="WebStore.pk" width="600" height="132" loading="lazy" /></a>
-      <nav aria-label="Footer navigation">
-        <a href="/guides/">Guides</a>
-        <a href="/pricing/">Pricing</a>
-        <a href="/partners/">Partners</a>
-        <a href="/login/">Store login</a>
-        <a href="/#contact">Contact</a>
+      <nav aria-label={isUrdu ? 'مزید صفحات' : 'Footer navigation'}>
+        <a href="/guides/">{isUrdu ? 'تمام گائیڈز' : 'Guides'}</a>
+        <a href="/pricing/">{isUrdu ? 'قیمتیں' : 'Pricing'}</a>
+        <a href="/partners/">{isUrdu ? 'پارٹنرز' : 'Partners'}</a>
+        <a href="/login/">{isUrdu ? 'اسٹور لاگ اِن' : 'Store login'}</a>
+        <a href="/#contact">{isUrdu ? 'رابطہ' : 'Contact'}</a>
       </nav>
-      <div class="footer-bottom"><span>WebStore.pk · A service by <a href="https://ictmates.com/">ICT Mates</a></span><span>Powered by <a href="https://wreniocommerce.com/">Wrenio Commerce</a></span></div>
+      <div class="footer-bottom"><span><bdi>WebStore.pk</bdi> · {isUrdu ? 'ایک سروس از' : 'A service by'} <a href="https://ictmates.com/"><bdi>ICT Mates</bdi></a></span><span>{isUrdu ? 'ٹیکنالوجی' : 'Powered by'} <a href="https://wreniocommerce.com/"><bdi>Wrenio Commerce</bdi></a></span></div>
     </footer>
     <script src="../scripts/active-navigation.ts"></script>
   </body>

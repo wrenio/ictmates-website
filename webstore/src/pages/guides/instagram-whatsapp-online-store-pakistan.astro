@@ -17,14 +17,17 @@ const article = {
   publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
 };
 ---
-<GuidesLayout {title} {description} {path} {article}>
+<GuidesLayout {title} {description} {path} {article} alternate={{ locale: 'ur-PK', path: '/ur/guides/online-store-launch/' }}>
   <article class="wrap guide-article">
     <header class="guide-heading">
       <a class="text-link guide-back" href="/guides/">← All guides</a>
       <h1>From Instagram and WhatsApp to your own online store in Pakistan</h1>
       <p class="guide-byline">By ICT Mates · <time datetime={published}>12 December 2026</time></p>
       <p class="intro">Start with the products you already sell. Put their prices, stock and delivery details on your website, complete a test order from your phone, then share the store with existing customers. Keep Instagram for discovery and WhatsApp for questions and order support.</p>
-      <a class="button" href="/guides/online-store-launch-checklist/">Open the one-page launch checklist <span aria-hidden="true">↗︎</span></a>
+      <div class="launch-actions">
+        <a class="button" href="/guides/online-store-launch-checklist/">Open the one-page launch checklist <span aria-hidden="true">↗︎</span></a>
+        <a class="text-link" href="/ur/guides/online-store-launch/" lang="ur-PK" dir="rtl" hreflang="ur-PK">اردو میں پڑھیں</a>
+      </div>
     </header>
 
     <nav class="guide-contents" aria-label="In this guide">

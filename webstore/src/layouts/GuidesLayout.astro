@@ -43,7 +43,7 @@ const isUrdu = locale === 'ur-PK';
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
-    <SocialShareMeta />
+    <SocialShareMeta locale={isUrdu ? 'ur_PK' : 'en_PK'} alternateLocale={isUrdu ? 'en_PK' : 'ur_PK'} />
     {article && <script type="application/ld+json" set:html={JSON.stringify(article).replace(/</g, '\\u003c')} />}
   </head>
   <body>

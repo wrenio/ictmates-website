@@ -6,19 +6,21 @@ interface Props {
     title: string;
     description: string;
     published: string;
+    modified?: string;
     locale?: 'en-PK' | 'ur-PK';
     alternatePath?: string;
     sections: { id: string; label: string }[];
   };
 }
 
-const { title, description, published, locale = 'en-PK', alternatePath, sections } = Astro.props.frontmatter;
+const { title, description, published, modified, locale = 'en-PK', alternatePath, sections } = Astro.props.frontmatter;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isUrdu = locale === 'ur-PK';
 const alternate = alternatePath
   ? { locale: isUrdu ? 'en-PK' as const : 'ur-PK' as const, path: alternatePath }
   : undefined;
-const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(published));
+const displayDate = modified ?? published;
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(displayDate));
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -26,6 +28,7 @@ const article = {
   description,
   inLanguage: locale,
   datePublished: published,
+  dateModified: modified,
   mainEntityOfPage: new URL(path, Astro.site).href,
   author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
   publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
@@ -36,7 +39,7 @@ const article = {
     <header class="guide-heading">
       <a class="text-link guide-back" href="/guides/">{isUrdu ? 'تمام گائیڈز' : '← All guides'}</a>
       <h1>{title}</h1>
-      <p class="guide-byline">{isUrdu ? 'تحریر' : 'By'} <bdi>ICT Mates</bdi> · <time datetime={published}>{date}</time></p>
+      <p class="guide-byline">{isUrdu ? 'تحریر' : 'By'} <bdi>ICT Mates</bdi> · {modified && (isUrdu ? 'تازہ کاری ' : 'Updated ')}<time datetime={displayDate}>{date}</time></p>
       <p class="intro">{description}</p>
       {alternate && (
         <a class="text-link" href={alternate.path} hreflang={alternate.locale} lang={alternate.locale} dir={isUrdu ? 'ltr' : 'rtl'}>

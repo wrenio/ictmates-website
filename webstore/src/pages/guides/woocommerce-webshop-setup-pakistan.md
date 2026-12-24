@@ -1,9 +1,12 @@
 ---
 layout: ../../layouts/EditorialGuide.astro
-title: "How to set up a WooCommerce webshop in Pakistan"
-description: "Set up WooCommerce on WordPress with PKR prices, cash on delivery, shipping zones, backups and a checkout test."
+title: "WooCommerce in Pakistan — Hosting, costs and setup"
+description: "Estimate your WooCommerce website cost in PKR, choose WordPress hosting and test cash on delivery or an online payment gateway for your store in Pakistan."
 published: "2026-12-18"
+modified: "2026-12-24"
 sections:
+  - id: costs
+    label: "First-year costs"
   - id: hosting
     label: "Prepare WordPress"
   - id: catalogue
@@ -14,9 +17,19 @@ sections:
     label: "Test and open the webshop"
 ---
 
-<h2 id="hosting">Choose reliable hosting and prepare WordPress</h2>
+<h2 id="costs">How much does a WooCommerce website cost in Pakistan?</h2>
 
-Use hosting that meets the current WordPress and WooCommerce requirements and supports HTTPS, automated backups and a separate staging site. Confirm you can restore the store database and uploaded files. Write down who will maintain the site and what they’ll test after updating a theme or plugin. Install WooCommerce through your WordPress admin and follow its store setup checklist using your real business address. [WooCommerce setup checklist](https://woocommerce.com/document/woocommerce-setup-wizard/)
+You can run an online store in Pakistan with the [free WooCommerce plugin for WordPress](https://woocommerce.com/pricing/). Your budget depends on hosting, a domain, any paid extensions and who looks after the site. Ask for the renewal price of each service before comparing quotes.
+
+For example, suppose a seller sets aside **PKR 30,000** for the first year. [PKNIC](https://www.pknic.net.pk/) listed a local .pk domain at PKR 2,100 per year on 24 December 2026, billed for two years at a time. Paying PKR 4,200 upfront leaves **PKR 25,800** for hosting, setup, extensions and maintenance. If the seller reserves PKR 1,000 per month for technical help, that leaves **PKR 13,800** for the other three items.
+
+This is a sample spending limit. Use actual quotes in the [PKR cost calculator](/guides/online-store-cost-calculator/). Set the store subscription to zero for the free plugin, enter hosting separately and include payment processing and delivery in your [first-year budget](/guides/online-store-cost-pakistan/).
+
+<h2 id="hosting">Choose WooCommerce hosting and prepare WordPress</h2>
+
+Check the host’s plan against the [WooCommerce server recommendations](https://woocommerce.com/document/server-requirements/). Ask whether the price includes HTTPS, automated backups and a staging site where you can test changes privately. Confirm you can restore both the store database and uploaded files. Agree who will test the site after each theme or plugin update.
+
+Install WooCommerce through your WordPress admin and follow the [WooCommerce setup checklist](https://woocommerce.com/document/woocommerce-setup-wizard/) using your real business address.
 
 Set the store currency to Pakistani rupees under **WooCommerce → Settings → General** for a single-currency domestic webshop. Check the product page and checkout to confirm how prices appear. Ask your payment provider about both processing currency and settlement currency. [WooCommerce settings documentation](https://woocommerce.com/document/configuring-woocommerce-settings/)
 
@@ -24,9 +37,13 @@ Set the store currency to Pakistani rupees under **WooCommerce → Settings → 
 
 Use a simple product for a single SKU and a variable product for sellable options such as shoe size or colour. Add images, price and stock for each available option. Choose a theme that gives shoppers a clear path from product to cart on mobile.
 
-In **WooCommerce → Settings → Payments**, review offline payment methods. Test cash on delivery with your intended shipping methods. WooCommerce documents how you can limit the COD method to specific shipping methods and how it treats the order before collection. Verify collection through your courier before completing the order. [WooCommerce cash on delivery](https://woocommerce.com/document/cash-on-delivery/)
+### How do I choose a WooCommerce payment gateway in Pakistan?
 
-For an online payment gateway, check that the provider serves your business and that its maintained extension supports your checkout type and current site versions. Test failed payments and refunds as well as approved payments on staging. Confirm charges and payout terms directly with the provider. [Compare ecommerce payment options](/guides/ecommerce-payments-pakistan/)
+As of 24 December 2026, Pakistan was absent from the [WooPayments country list](https://woocommerce.com/document/woopayments/compatibility/countries/). You can still use WooCommerce with a local payment provider or cash on delivery.
+
+**Online payments.** [Safepay](https://getsafepay.pk/payments), for example, lists a WooCommerce plugin. Confirm that the provider accepts your business and that its plugin supports your checkout type and current site versions. Ask what you would receive on a PKR 3,000 sale after fees and when the money would reach your account. Test failed payments and refunds as well as approved payments on staging. [Compare ecommerce payment options](/guides/ecommerce-payments-pakistan/)
+
+**Cash on delivery (COD).** In **WooCommerce → Settings → Payments**, enable [cash on delivery](https://woocommerce.com/document/cash-on-delivery/) under offline payments. Limit it to shipping methods where your courier can collect cash. COD orders stay in Processing until collection. Confirm payment with the courier before marking an order as completed.
 
 <h2 id="shipping">Set delivery zones and test the matching rules</h2>
 

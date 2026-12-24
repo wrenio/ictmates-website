@@ -5,12 +5,15 @@ import StorePlanCards from '../components/StorePlanCards.astro';
 import '../styles/global.css';
 import '../styles/webstore.css';
 const turnstileKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '').trim();
+const title = 'Create an Online Store in Pakistan | WebStore.pk';
+const description = 'Start selling online in Pakistan from Rs. 3,000/month. Get your own ecommerce website with hosting, product and order management, and local support.';
 const features = [
-  ['store', 'Your store. Built to be found.', 'Your brand and your own storefront, optimized for search engines (SEO) and AI discovery (GEO). Start with a webstore.pk address or connect your own domain.'],
-  ['sliders', 'AI help, in your admin', 'Generate product titles, descriptions, short descriptions and image alt text with built-in AI assistance. Review and refine the drafts while managing your products and orders.'],
-  ['headset', 'Managed here. Supported locally.', 'Pay your subscription locally in Pakistani rupees, with hosting and support together. The ICT Mates team in Lahore is here to help you run your store.'],
+  ['store', 'Your online store builder', 'Add photos, set prices and update stock from your own admin panel. Share a link to a product so customers can see the details and order directly.'],
+  ['sliders', 'AI help for product listings', 'Generate product titles, descriptions, short descriptions and image alt text with built-in AI assistance. Review and refine the drafts while managing your products and orders.'],
+  ['headset', 'Local support in Lahore', 'Pay your subscription locally in Pakistani rupees, with hosting and support together. The ICT Mates team in Lahore is here to help you run your store.'],
 ];
 const faqs = [
+  ['How does a managed store differ from a DIY ecommerce website builder?', 'With WebStore.pk, ICT Mates helps you set up the store and handles hosting. You manage the catalogue, prices, stock and orders. Ask for a walkthrough to see how to add a product and process an order. We’ll quote separately for any custom work.'],
   ['Why choose Webstore.pk instead of Shopify or WooCommerce?', 'Webstore.pk offers a cost-effective managed option for businesses that want hosting, built-in AI help and local support together, with clear pricing in rupees and local subscription payments. Compare the complete cost of the setup you need, including apps or plugins, maintenance and technical help. Costs vary by requirements; a self-managed WooCommerce store can cost less.'],
   ['What can the built-in AI help me write?', 'Inside your store admin, AI can help generate product titles, full descriptions, short descriptions and image alt text. Use it to prepare drafts, then check product facts and image descriptions and refine the wording before publishing.'],
   ['What do SEO and GEO optimization mean for my store?', 'SEO means search engine optimization. GEO means generative engine optimization: preparing content for discovery and understanding by AI-powered search and answer tools. Your webshop is optimized with both in mind. Useful, accurate product content remains important; search rankings and inclusion in AI answers are not guaranteed.'],
@@ -26,20 +29,20 @@ const faqs = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-PK">
   <head>
     <GoogleTagManager />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/fonts/dm-sans-latin-v17.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Managed Online Store in Pakistan | WebStore.pk</title>
-    <meta name="description" content="A managed online store in Pakistan from Rs. 3,000/month, with built-in AI help, SEO and GEO optimization, hosting and local support from ICT Mates." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href="https://webstore.pk/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#0b1169" />
-    <meta property="og:title" content="Managed Online Store in Pakistan | WebStore.pk" />
-    <meta property="og:description" content="A managed webshop for Pakistan with built-in AI help, SEO and GEO optimization, hosting and local support. From Rs. 3,000/month. Powered by Wrenio Commerce." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webstore.pk/" />
     <SocialShareMeta />
@@ -63,9 +66,9 @@ const faqs = [
       <section class="hero wrap" id="webshops">
         <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> WEBSTORE.PK BY ICT MATES</div>
-          <h1>Your business.<br />Your <em>online<br />store.</em></h1>
+          <h1>Create your own <em>online store</em> in Pakistan</h1>
           <p class="hero-urdu" lang="ur" dir="rtl"><img src="/app-ka-apna.webp" alt="آپ کا کاروبار — آپ کا اپنا آن لائن سٹور" width="1000" height="300" /></p>
-          <p class="intro">Start selling with a managed online store for businesses in Pakistan. Hosting, built-in AI help and support from ICT Mates in Lahore are included.</p>
+          <p class="intro">List your products, set prices in rupees and manage orders in one place. ICT Mates in Lahore handles hosting and helps you get started.</p>
           <div class="hero-price"><strong>Rs. 3,000</strong><span>/ month</span></div>
           <p class="price-note">Hosting, support & a store subdomain included.</p>
           <div class="actions"><a class="button" href="#contact">Get my online store <span aria-hidden="true">↗︎</span></a><a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
@@ -95,15 +98,15 @@ const faqs = [
         <a class="proof-item proof-link" href="https://ictmates.com/" target="_blank" rel="noopener noreferrer"><span>A service by</span><strong>ICT Mates, Lahore ↗︎</strong></a>
       </div></div>
       <section class="section wrap" id="features">
-        <div class="section-heading"><div><div class="eyebrow">A STORE THAT BELONGS TO YOUR BUSINESS</div><h2>Your name above the door.<br /><em>Your business inside.</em></h2></div><p>An easy alternative to Shopify, WooCommerce and other e-commerce solutions. Get predictable pricing in rupees, local subscription payments, built-in AI assistance and local support in one managed service.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR BRAND. YOUR OWN WEBSITE.</div><h2>A managed online store<br /> <em>for Pakistani businesses</em></h2></div><p>Looking for an affordable alternative to Shopify or WooCommerce? Pay in rupees for your store, hosting and local support. <a class="seller-link" href="/why-wrenio/">Compare WebStore.pk, Shopify and WooCommerce</a>.</p></div>
         <div class="feature-grid">{features.map(([icon,title,description])=><article class="feature-card"><span class="feature-icon"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`/info-icons.svg#${icon}`} /></svg></span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
       <section class="demo-section wrap" id="your-address">
         <div class="demo-copy"><div class="eyebrow">START HERE. MAKE IT YOURS.</div><h2>An address today.<br />Your own domain<br />when you’re ready.</h2><p>You don’t need to buy a domain before getting started. Your store comes with a webstore.pk address, so you can take the first step with your own branded shop.</p><p>Already have a domain? Bring it along. Want one later? ICT Mates can help you arrange it.</p><a class="button light" href="#contact">Let’s talk about your store ↗︎</a></div>
         <div class="address-card"><span class="eyebrow">ONE STORE. ROOM TO GROW.</span><div class="domain-stage"><span class="step-label"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#globe" /></svg> START WITH YOUR STORE ADDRESS</span><strong>yourname<span>.webstore.pk</span></strong><p>A subdomain included with your subscription.</p></div><span class="domain-arrow" aria-hidden="true">↓</span><div class="domain-stage"><span class="step-label"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#link" /></svg> CONNECT YOUR OWN DOMAIN</span><strong>yourbrand<span>.pk</span></strong><p>Your brand at your own address. Domain registration is separate.</p></div><p class="address-caption">Example addresses, for illustration.</p></div>
       </section>
-      <section class="section wrap" id="how-it-works"><div class="section-heading"><div><div class="eyebrow">FROM AN IDEA TO YOUR OWN STORE</div><h2>Let’s get your<br /><em>business online.</em></h2></div><p>Start with a conversation. We’ll discuss what your business needs and guide you through the next steps.</p></div><ol class="steps"><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#message" /></svg></span><h3>Tell us about your business</h3><p>Share what you sell, ask for a walkthrough, and choose the subscription that suits you.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#sliders" /></svg></span><h3>Make the store yours</h3><p>Work with our team on your store setup, products and address. Start with a subdomain or bring your own domain.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#box" /></svg></span><h3>Manage your day-to-day</h3><p>Use your admin panel to manage products and orders, with ICT Mates on hand for support.</p></li></ol></section>
-      <section class="section wrap" id="pricing"><div class="center-heading"><div class="eyebrow">SMALL PRICE. BIG POSSIBILITIES.</div><h2>A real shop.<br /><em>A straightforward price.</em></h2><p>Choose how you pay. Both plans include your managed webshop, hosting, local support, built-in AI assistance and SEO and GEO optimization.</p></div>
+      <section class="section wrap" id="how-it-works"><div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h2>From Instagram and WhatsApp <em>to your own online store</em></h2></div><p>Already taking orders in chat? <a class="seller-link" href="/guides/instagram-whatsapp-online-store-pakistan/">Move from messages to a store link</a>. Just getting started? See <a class="seller-link" href="/guides/start-online-business-pakistan/">how to start an online business in Pakistan</a>.</p></div><ol class="steps"><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#message" /></svg></span><h3>Tell us about your business</h3><p>Share what you sell, ask for a walkthrough, and choose the subscription that suits you.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#sliders" /></svg></span><h3>Make the store yours</h3><p>Work with our team on your store setup, products and address. Start with a subdomain or bring your own domain.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#box" /></svg></span><h3>Manage products, stock and orders</h3><p>Test an order on your phone, check the stock count and share the product link with customers. Track new orders in your admin panel.</p></li></ol></section>
+      <section class="section wrap" id="pricing"><div class="center-heading"><div class="eyebrow">MONTHLY OR ANNUAL PLANS</div><h2>Start selling online<br /> <em>for Rs. 3,000 a month</em></h2><p>Choose how you pay. Both plans include your managed webshop, hosting, local support, built-in AI assistance and SEO and GEO optimization.</p></div>
         <StorePlanCards />
         <div class="domain-note"><span aria-hidden="true">◎</span><div><strong>Your custom domain, when you’re ready.</strong><p>Your webstore.pk subdomain is included. Custom domain registration is separate: <strong>Rs. 4,200 for two years.</strong> We can arrange it, you can buy through a PKNIC reseller, or bring a domain you already own.</p></div></div>
         <p class="pricing-footnote">Payment-provider, delivery and other third-party services may have separate charges. <a class="text-link" href="/pricing/">See full pricing details <span aria-hidden="true">↗︎</span></a></p>
@@ -217,6 +220,10 @@ const faqs = [
   </body>
 </html>
 <style>
+  .hero h1 { font-size:clamp(38px, 5.2vw, 72px); text-wrap:balance; }
+  .seller-link { color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .section-heading h2 { text-wrap:balance; }
+  @media (max-width:720px) { .hero h1 { font-size:clamp(36px, 10.5vw, 60px); } }
   #contact { grid-template-columns:1fr 1.15fr; align-items:start; }
   .store-direct { border-top:1px solid rgb(255 255 255 / 25%); margin-top:28px; padding-top:20px; }
   .store-direct p { margin:0 0 12px; }

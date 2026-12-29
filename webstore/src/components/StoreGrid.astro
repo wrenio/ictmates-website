@@ -1,0 +1,50 @@
+---
+import type { Store } from '../data/stores';
+
+interface Props {
+  stores: Store[];
+  heading: 'h2' | 'h3';
+}
+
+const { stores, heading: Heading } = Astro.props;
+---
+<ul class="store-grid">
+  {stores.map(store => (
+    <li data-name={store.name} data-domain={store.domain} data-category={store.category} data-added={store.added}>
+      <a href={'https://' + store.domain + '/'} target="_blank" rel="noopener noreferrer">
+        <div class="store-address"><span aria-hidden="true"></span>{store.domain}</div>
+        <img src={store.thumbnail} width="900" height="630" loading="lazy" decoding="async" alt="" />
+        <div class="caption">
+          <Heading>{store.name}</Heading>
+          <p>{store.category}</p>
+          <span class="visit">Visit store <span aria-hidden="true">↗︎</span></span>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .store-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,1.7vw,22px); list-style:none; margin:0; padding:0; }
+  a {
+    display:flex; flex-direction:column; height:100%; overflow:hidden; background:white;
+    border:1px solid var(--line); border-radius:14px; box-shadow:0 5px 16px #1721430b;
+    transition:border-color .18s, box-shadow .18s, transform .18s;
+  }
+  a:hover,a:focus-visible { border-color:var(--teal-bright); box-shadow:var(--shadow-card); }
+  @media(prefers-reduced-motion:no-preference) { a:hover { transform:translateY(-3px); } }
+  .store-address {
+    position:relative; padding:8px 40px; font-size:12px; font-weight:600; color:var(--muted);
+    text-align:center; overflow-wrap:anywhere; background:#f0f6f8; border-bottom:1px solid var(--line);
+  }
+  .store-address span { position:absolute; left:20px; top:calc(50% - 2.5px); width:5px; height:5px; background:#a6bbc4; border-radius:50%; box-shadow:8px 0 #a6bbc4,-8px 0 #a6bbc4; }
+  img { display:block; width:100%; height:auto; border-bottom:1px solid var(--line); }
+  .caption { flex:1; display:flex; flex-direction:column; padding:18px 20px; }
+  h2,h3 { font-size:22px; font-weight:700; letter-spacing:-.035em; margin:0; overflow-wrap:anywhere; }
+  p { font-size:14px; margin:4px 0 16px; }
+  .visit { display:flex; align-items:center; justify-content:space-between; margin-top:auto; color:var(--teal); font-weight:700; font-size:14px; }
+  .visit span { font-size:18px; }
+  a:is(:hover,:focus-visible) .visit { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:980px) { .store-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .store-grid { grid-template-columns:minmax(0,1fr); } }
+</style>

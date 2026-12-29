@@ -1,4 +1,8 @@
 ---
+import StoreGrid from '../components/StoreGrid.astro';
+import { stores, homepageStores } from '../data/stores';
+import PracticeLinks from '../components/PracticeLinks.astro';
+import PracticeStores from '../components/PracticeStores.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
 import SocialShareMeta from '../components/SocialShareMeta.astro';
 import StorePlanCards from '../components/StorePlanCards.astro';
@@ -23,7 +27,6 @@ const faqs = [
   ['How much does a custom domain cost?', 'The current domain-registration offer is Rs. 4,200 for two years, separate from your subscription. ICT Mates can arrange registration, or you can buy through a PKNIC reseller. Contact us to check your preferred domain.'],
   ['Do you charge a commission on my sales?', 'There is no marketplace sales commission on your dedicated webshop. Payment-provider, delivery and other third-party charges may still apply. Discuss your requirements with us before choosing your setup.'],
   ['Who provides Webstore.pk?', 'Webstore.pk is a service by ICT Mates, based in Lahore. Your store is powered by Wrenio Commerce, the e-commerce software built by Wrenio Studio. ICT Mates provides the service and support.'],
-  ['Can I see the store and admin panel before deciding?', 'Yes. Ask ICT Mates for a walkthrough of a dedicated webshop and its product and order management tools. We will help you understand the setup before you choose a plan.'],
   ['Is this a marketplace seller page?', 'No. This offer is for a standalone webshop with your own brand. Selling on the action.pk marketplace is a separate option with a 20% sales commission.'],
   ['Can you help me move an existing store?', 'Tell us about your current store, products and requirements. We will review the migration scope and discuss any additional cost before you decide.'],
 ];
@@ -56,7 +59,9 @@ const faqs = [
         <button class="menu-toggle" type="button" aria-controls="header-menu" aria-expanded="false">Menu</button>
         <div class="header-menu" id="header-menu">
           <nav aria-label="Main navigation">
-            <a href="#features">Your store</a><a href="#how-it-works">How it works</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/partners/">Partners</a><a href="/login/">Store login</a>
+            <a href="#features">Features</a>
+            <a class="mobile-how" href="#how-it-works">How it works</a>
+            <a href="/stores/">Stores</a><a href="/pricing/">Pricing</a><PracticeLinks /><a href="/guides/">Guides</a><a href="/partners/">Partners</a><a href="/login/">Store login</a>
           </nav>
           <a class="button small" href="#contact">Get started <span aria-hidden="true">↗︎</span></a>
         </div>
@@ -71,7 +76,7 @@ const faqs = [
           <p class="intro">List your products, set prices in rupees and manage orders in one place. ICT Mates in Lahore handles hosting and helps you get started.</p>
           <div class="hero-price"><strong>Rs. 3,000</strong><span>/ month</span></div>
           <p class="price-note">Hosting, support & a store subdomain included.</p>
-          <div class="actions"><a class="button" href="#contact">Get my online store <span aria-hidden="true">↗︎</span></a><a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
+          <div class="actions"><a class="button" href="#contact">Get my online store <span aria-hidden="true">↗︎</span></a><a class="text-link seller-link" href="https://demo.webstore.pk/" target="_blank" rel="noopener noreferrer">Try a free demo <span aria-hidden="true">↗︎</span></a></div>
           <div class="hero-checks"><span>✓ Your own brand</span><span>✓ Your own admin panel</span><span>✓ No marketplace commission</span></div>
           <p class="fine-print">Custom domain and third-party service charges are separate.</p>
         </div>
@@ -97,22 +102,57 @@ const faqs = [
         <a class="proof-item proof-link" href="https://wreniocommerce.com/" target="_blank" rel="noopener noreferrer"><span>Powered by</span><strong>Wrenio Commerce ↗︎</strong></a>
         <a class="proof-item proof-link" href="https://ictmates.com/" target="_blank" rel="noopener noreferrer"><span>A service by</span><strong>ICT Mates, Lahore ↗︎</strong></a>
       </div></div>
+      {homepageStores.length > 0 && (
+        <section class="wrap" id="webstores" aria-labelledby="webstores-title">
+          <div class="center-heading">
+            <h2 id="webstores-title">Real stores built with <em>WebStore.pk</em></h2>
+            <p>See how businesses are using WebStore.pk to sell online.</p>
+          </div>
+          <StoreGrid stores={homepageStores} heading="h3" />
+          {stores.length > homepageStores.length && (
+            <div class="directory-link"><a href="/stores/" class="button">Explore all webstores <span aria-hidden="true">→</span></a></div>
+          )}
+        </section>
+      )}
       <section class="section wrap" id="features">
         <div class="section-heading"><div><div class="eyebrow">YOUR BRAND. YOUR OWN WEBSITE.</div><h2>A managed online store<br /> <em>for Pakistani businesses</em></h2></div><p>Looking for an affordable alternative to Shopify or WooCommerce? Pay in rupees for your store, hosting and local support. <a class="seller-link" href="/why-wrenio/">Compare WebStore.pk, Shopify and WooCommerce</a>.</p></div>
         <div class="feature-grid">{features.map(([icon,title,description])=><article class="feature-card"><span class="feature-icon"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`/info-icons.svg#${icon}`} /></svg></span><h3>{title}</h3><p>{description}</p></article>)}</div>
+        <div class="feature-next"><a class="seller-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a></div>
       </section>
       <section class="demo-section wrap" id="your-address">
         <div class="demo-copy"><div class="eyebrow">START HERE. MAKE IT YOURS.</div><h2>An address today.<br />Your own domain<br />when you’re ready.</h2><p>You don’t need to buy a domain before getting started. Your store comes with a webstore.pk address, so you can take the first step with your own branded shop.</p><p>Already have a domain? Bring it along. Want one later? ICT Mates can help you arrange it.</p><a class="button light" href="#contact">Let’s talk about your store ↗︎</a></div>
         <div class="address-card"><span class="eyebrow">ONE STORE. ROOM TO GROW.</span><div class="domain-stage"><span class="step-label"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#globe" /></svg> START WITH YOUR STORE ADDRESS</span><strong>yourname<span>.webstore.pk</span></strong><p>A subdomain included with your subscription.</p></div><span class="domain-arrow" aria-hidden="true">↓</span><div class="domain-stage"><span class="step-label"><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#link" /></svg> CONNECT YOUR OWN DOMAIN</span><strong>yourbrand<span>.pk</span></strong><p>Your brand at your own address. Domain registration is separate.</p></div><p class="address-caption">Example addresses, for illustration.</p></div>
       </section>
       <section class="section wrap" id="how-it-works"><div class="section-heading"><div><div class="eyebrow">HOW IT WORKS</div><h2>From Instagram and WhatsApp <em>to your own online store</em></h2></div><p>Already taking orders in chat? <a class="seller-link" href="/guides/instagram-whatsapp-online-store-pakistan/">Move from messages to a store link</a>. Just getting started? See <a class="seller-link" href="/guides/start-online-business-pakistan/">how to start an online business in Pakistan</a>.</p></div><ol class="steps"><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#message" /></svg></span><h3>Tell us about your business</h3><p>Share what you sell, ask for a walkthrough, and choose the subscription that suits you.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#sliders" /></svg></span><h3>Make the store yours</h3><p>Work with our team on your store setup, products and address. Start with a subdomain or bring your own domain.</p></li><li><span><svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/info-icons.svg#box" /></svg></span><h3>Manage products, stock and orders</h3><p>Test an order on your phone, check the stock count and share the product link with customers. Track new orders in your admin panel.</p></li></ol></section>
+      <PracticeStores />
       <section class="section wrap" id="pricing"><div class="center-heading"><div class="eyebrow">MONTHLY OR ANNUAL PLANS</div><h2>Start selling online<br /> <em>for Rs. 3,000 a month</em></h2><p>Choose how you pay. Both plans include your managed webshop, hosting, local support, built-in AI assistance and SEO and GEO optimization.</p></div>
         <StorePlanCards />
         <div class="domain-note"><span aria-hidden="true">◎</span><div><strong>Your custom domain, when you’re ready.</strong><p>Your webstore.pk subdomain is included. Custom domain registration is separate: <strong>Rs. 4,200 for two years.</strong> We can arrange it, you can buy through a PKNIC reseller, or bring a domain you already own.</p></div></div>
         <p class="pricing-footnote">Payment-provider, delivery and other third-party services may have separate charges. <a class="text-link" href="/pricing/">See full pricing details <span aria-hidden="true">↗︎</span></a></p>
       </section>
       <section class="about wrap" id="about"><div class="eyebrow">A LOCAL TEAM BEHIND YOUR ONLINE STORE</div><h2>Webstore.pk<br /><em>By ICT Mates.</em></h2><div><p>Webstore.pk brings you a dedicated webshop powered by <a class="text-link" href="https://wreniocommerce.com/" target="_blank" rel="noopener noreferrer">Wrenio Commerce</a>, the e-commerce software built by <a class="text-link" href="https://wrenio.studio/" target="_blank" rel="noopener noreferrer">Wrenio Studio</a>.</p><p>ICT Mates is based in Lahore. We bring our experience in development, design and online retail to your business. You have a team to talk to, from your first questions to running your store.</p><a class="text-link" href="https://ictmates.com/" target="_blank" rel="noopener noreferrer">Meet ICT Mates ↗︎</a></div></section>
-      <section class="section wrap faq" id="faq"><div><div class="eyebrow">A FEW THINGS YOU MIGHT ASK</div><h2>Let’s make<br /><em>it clear.</em></h2><p>Something else on your mind?<br /><a href="#contact" class="text-link">Talk to our team ↗︎</a></p></div><div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+      <section class="section wrap faq" id="faq"><div><div class="eyebrow">A FEW THINGS YOU MIGHT ASK</div><h2>Let’s make<br /><em>it clear.</em></h2><p>Something else on your mind?<br /><a href="#contact" class="text-link">Talk to our team ↗︎</a></p></div>
+        <div class="faq-list">
+          <details open>
+            <summary>Can I try the store and admin panel before choosing a plan?<span aria-hidden="true">+</span></summary>
+            <p>Yes. <a class="seller-link" href="https://demoshop.demo.webstore.pk/" target="_blank" rel="noopener noreferrer">Browse the sample store</a> to see what customers see, or <a class="seller-link" href="https://demo.webstore.pk/" target="_blank" rel="noopener noreferrer">request a free demo</a> to try the Seller dashboard yourself. Prefer a guided walkthrough? <a class="seller-link" href="#contact">Ask ICT Mates</a>.</p>
+            <p>The starter store includes 120 products, 300 variants, 374 product photos and five collections. You can also start with an empty store.</p>
+          </details>
+          <details>
+            <summary>Can I use WebStore.pk for a course or class?<span aria-hidden="true">+</span></summary>
+            <p>Yes. <a class="seller-link" href="https://learn.webstore.pk/" target="_blank" rel="noopener noreferrer">WebStore Learn</a> is free for individual learners, educators and their classes. If you teach, <a class="seller-link" href="https://learn.webstore.pk/educators" target="_blank" rel="noopener noreferrer">share your class size and preferred dates</a> so we can confirm availability.</p>
+          </details>
+          <details>
+            <summary>How do I get access and how long does it last?<span aria-hidden="true">+</span></summary>
+            <p>We review requests and email approved applicants a setup link. Use it within 24 hours. Your administrator sets the access period, which starts at approval.</p>
+          </details>
+          <details>
+            <summary>Can I sell to customers in a practice store?<span aria-hidden="true">+</span></summary>
+            <p>Demo and Learn use test orders. Use fictional details only. No payments are collected and nothing is shipped. To take real orders, <a class="seller-link" href="/pricing/">choose a paid store plan</a>.</p>
+          </details>
+          {faqs.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}
+        </div>
+      </section>
       <section class="contact wrap" id="contact">
         <div><div class="eyebrow">LET’S GET YOUR BUSINESS ONLINE</div><h2>Your shop’s next<br />chapter starts here.</h2><p>Tell us what you sell and what you have in mind. Send an email enquiry or prepare a WhatsApp message, and we’ll show you how Webstore.pk can work for your business.</p><div class="store-direct"><p>Prefer a conversation? Call or WhatsApp ICT Mates.</p><a class="store-phone" href="tel:+923005551575">+92 300 555 1575</a><a class="text-link" id="contact-whatsapp" href="https://wa.me/923005551575" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗︎</a><p>Building 13, Block J, Gulberg III<br />Lahore, Pakistan</p></div></div>
         <div class="store-form-panel">
@@ -143,7 +183,21 @@ const faqs = [
         </div>
       </section>
     </main>
-    <footer class="wrap footer"><a class="logo" href="#"><img src="/webstore-logo.webp" alt="Webstore.pk" width="600" height="132" loading="lazy" /></a><p>Your business. Your online store.</p><nav aria-label="Footer navigation"><a href="/pricing/">Pricing</a><a href="#faq">FAQs</a><a href="/partners/">Partners</a><a href="/login/">Store login</a><a href="#contact">Contact</a></nav><div class="footer-bottom"><span>© {new Date().getFullYear()} Webstore.pk · A service by ICT Mates.</span><span>Powered by <a href="https://wreniocommerce.com/" target="_blank" rel="noopener noreferrer">Wrenio Commerce</a> · Built by <a href="https://wrenio.studio/" target="_blank" rel="noopener noreferrer">Wrenio Studio</a></span></div></footer>
+    <footer class="wrap footer">
+      <div class="footer-brand"><a class="logo" href="#"><img src="/webstore-logo.webp" alt="Webstore.pk" width="600" height="132" loading="lazy" /></a><p>Your business. Your online store.</p></div>
+      <nav aria-label="Footer navigation">
+        <strong><bdi>WebStore.pk</bdi></strong>
+        <a href="#how-it-works">How it works</a>
+        <a href="/stores/">Stores</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="#faq">FAQs</a>
+        <a href="/partners/">Partners</a>
+        <a href="/login/">Store login</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <PracticeLinks footer />
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} Webstore.pk · A service by ICT Mates.</span><span>Powered by <a href="https://wreniocommerce.com/" target="_blank" rel="noopener noreferrer">Wrenio Commerce</a> · Built by <a href="https://wrenio.studio/" target="_blank" rel="noopener noreferrer">Wrenio Studio</a></span></div>
+    </footer>
     <script>
       import { setupEnquiryEmail } from '../scripts/enquiry-email';
       const form = document.querySelector<HTMLFormElement>('#store-enquiry');
@@ -222,6 +276,17 @@ const faqs = [
 <style>
   .hero h1 { font-size:clamp(38px, 5.2vw, 72px); text-wrap:balance; }
   .seller-link { color:var(--teal); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+@media(min-width:1025px) { .mobile-how { display:none; } }
+  .feature-next { margin-top:24px; text-align:center; }
+  .feature-next a { display:inline-block; padding-block:10px; }
+  #webstores { padding-top:clamp(50px,6vw,78px); }
+  #webstores .center-heading { max-width:860px; margin-bottom:32px; }
+  #webstores h2 { margin-bottom:14px; text-wrap:balance; }
+  #webstores p { font-size:clamp(15px,1.4vw,17px); }
+  .directory-link { margin-top:32px; text-align:center; }
+  .hero-copy .actions { flex-wrap:wrap; }
+  .faq-list details p { font-size:15px; }
+  .faq-list summary { font-size:16px; padding-block:16px; }
   .section-heading h2 { text-wrap:balance; }
   @media (max-width:720px) { .hero h1 { font-size:clamp(36px, 10.5vw, 60px); } }
   #contact { grid-template-columns:1fr 1.15fr; align-items:start; }

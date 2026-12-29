@@ -3,7 +3,7 @@
 em { color:var(--teal); }
 .logo img { width:224px; }
 .header { height:80px; gap:24px; }
-.header nav { gap:24px; }
+.header nav { align-items:center; gap:clamp(14px,1.65vw,24px); }
 .hero { padding-top:42px; padding-bottom:78px; }
 .hero h1 { font-size:clamp(56px,5.8vw,80px); letter-spacing:-.055em; }
 .hero .intro { max-width:470px; }
@@ -116,7 +116,51 @@ html{scroll-padding-top:110px}
 @media(max-width:720px){html{scroll-padding-top:180px}}
 @media(max-width:380px){html{scroll-padding-top:240px}}
 
-@media(max-width:900px){
+.practice-menu { position:relative; }
+.practice-menu summary {
+  display:flex; align-items:center; gap:6px; min-height:44px; cursor:pointer;
+  font-weight:700; color:var(--teal); list-style:none;
+}
+.practice-menu summary::-webkit-details-marker { display:none; }
+.practice-menu summary::after {
+  content:""; width:6px; height:6px; border-right:1.5px solid; border-bottom:1.5px solid;
+  transform:rotate(45deg); margin-bottom:3px;
+}
+.practice-menu[open] summary::after { transform:rotate(225deg); margin:3px 0 0; }
+.practice-menu summary:hover,.practice-menu[open] summary { text-decoration:underline; text-underline-offset:4px; }
+.practice-options {
+  position:absolute; top:100%; left:50%; transform:translateX(-50%); width:272px;
+  padding:8px; border:1px solid var(--line); background:white; border-radius:12px; box-shadow:var(--shadow-card);
+}
+.practice-options a { display:block; font-size:14px; line-height:1.4; padding:11px 13px; border-radius:7px; }
+.practice-options a:hover,.practice-options a:focus-visible { background:#edf5f7; }
+.practice-options small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.practice-note { margin:20px 0; font-size:16px; text-wrap:pretty; }
+.practice-note a { color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+
+.footer.wrap { display:grid; grid-template-columns:1.5fr 1fr 1fr; align-items:start; border-top:1px solid var(--line); margin-top:48px; padding-top:36px; }
+.footer-brand p { margin:12px 0 0; font-size:14px; }
+.footer.wrap nav { display:grid; justify-content:start; gap:0; margin:0; font-size:14px; }
+.footer nav strong { margin-bottom:10px; font-size:15px; }
+.footer nav a { padding-block:5px; }
+.footer-bottom { grid-column:1/-1; margin-top:0; font-size:12px; }
+@media(max-width:720px) {
+  .footer.wrap { grid-template-columns:1fr 1fr; gap:24px 12px; }
+  .footer-brand { grid-column:1/-1; }
+  .footer nav a { padding-block:10px; }
+}
+@media(min-width:1025px) and (max-width:1170px) {
+  .header { gap:14px; }
+  .header nav { gap:13px; font-size:13px; }
+  .header .logo img { width:175px; }
+  .header-menu>.button { padding:11px 14px; gap:8px; font-size:13px; }
+}
+@media(max-width:1024px){
+  .header { height:auto; flex-wrap:wrap; padding-block:14px; }
+  .header nav { flex-wrap:wrap; }
+  .practice-menu summary { justify-content:space-between; padding-inline:10px; }
+  .practice-options { position:static; transform:none; width:auto; box-shadow:none; padding:0; border:0; background:#f2f8f9; }
+  .site-header[data-menu-ready] .practice-options a { display:block; padding:11px 13px; }
   html:has(.site-header[data-menu-ready]){scroll-padding-top:102px}
   .site-header[data-menu-ready] .header{
     height:72px;min-height:0;flex-wrap:nowrap;padding-block:0;
@@ -139,10 +183,10 @@ html{scroll-padding-top:110px}
     border-block:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow-card);
   }
   .site-header[data-menu-ready] .header-menu nav{
-    order:0;flex-direction:column;flex-wrap:nowrap;gap:0;font-size:15px;
+    align-items:stretch;order:0;flex-direction:column;flex-wrap:nowrap;gap:0;font-size:15px;
   }
   .site-header[data-menu-ready] .header-menu>.button{margin-left:0}
   .site-header[data-menu-ready] nav a{display:flex;align-items:center;min-height:44px;padding:8px 10px}
-  .site-header[data-menu-ready] nav a + a{border-top:1px solid var(--line)}
+  .site-header[data-menu-ready] nav > * + *{border-top:1px solid var(--line)}
   .site-header[data-menu-ready] nav a[aria-current]{background:var(--lime);border-radius:6px}
 }

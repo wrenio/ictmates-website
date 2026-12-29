@@ -146,7 +146,7 @@ html:lang(ur) .guides-footer nav {
   margin-inline-start: auto;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1025px) {
   html:lang(ur) .header-menu > .button {
     margin-left: 0;
     margin-inline-start: auto;

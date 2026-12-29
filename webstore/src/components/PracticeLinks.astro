@@ -1,0 +1,33 @@
+---
+interface Props {
+  footer?: boolean;
+  isUrdu?: boolean;
+}
+const { footer = false, isUrdu = false } = Astro.props;
+const heading = isUrdu ? 'ڈیمو اور تربیت' : 'Demo & Learn';
+const links = [
+  ['https://demo.webstore.pk/', 'WebStore Demo', isUrdu ? 'اپنے کاروبار کے لیے اسٹور آزمائیں' : 'Try a store for your business'],
+  ['https://learn.webstore.pk/', 'WebStore Learn', isUrdu ? 'خود مشق کریں' : 'Practise on your own'],
+  ['https://learn.webstore.pk/educators', isUrdu ? 'اساتذہ کے لیے' : 'For educators', isUrdu ? 'اپنی کلاس کے لیے مفت اسٹورز کا منصوبہ بنائیں' : 'Plan free stores for your class'],
+];
+---
+{footer ? (
+  <nav aria-label={heading}>
+    <strong>{heading}</strong>
+    {links.map(([href, label]) => (
+      <a href={href} target="_blank" rel="noopener noreferrer"><bdi>{label}</bdi> <span aria-hidden="true">↗︎</span></a>
+    ))}
+  </nav>
+) : (
+  <details class="practice-menu">
+    <summary>{heading}</summary>
+    <div class="practice-options">
+      {links.map(([href, label, description]) => (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          <strong><bdi>{label}</bdi> <span aria-hidden="true">↗︎</span></strong>
+          <small>{description}</small>
+        </a>
+      ))}
+    </div>
+  </details>
+)}

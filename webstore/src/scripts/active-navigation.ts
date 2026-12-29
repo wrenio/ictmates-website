@@ -25,28 +25,44 @@ const header = document.querySelector<HTMLElement>('.site-header');
 const menuToggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
 
 if (header && menuToggle) {
-  const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+  const practice = header.querySelector<HTMLDetailsElement>('.practice-menu');
+  const closePractice = () => {
+    if (practice) practice.open = false;
+  };
+  const closeMenu = () => {
+    closePractice();
+    menuToggle.setAttribute('aria-expanded', 'false');
+  };
 
   menuToggle.addEventListener('click', () => {
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    if (isOpen) closeMenu();
+    else menuToggle.setAttribute('aria-expanded', 'true');
   });
 
   header.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();
   });
   header.addEventListener('focusout', (event) => {
-    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) closeMenu();
+    if (!(event.relatedTarget instanceof Node)) return;
+    if (!practice?.contains(event.relatedTarget)) closePractice();
+    if (!header.contains(event.relatedTarget)) closeMenu();
   });
   document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && !header.contains(event.target)) closeMenu();
+    if (!(event.target instanceof Node)) return;
+    if (!practice?.contains(event.target)) closePractice();
+    if (!header.contains(event.target)) closeMenu();
   });
   header.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    if (event.key !== 'Escape') return;
+    if (practice?.open) {
+      closePractice();
+      practice.querySelector('summary')?.focus();
+    } else if (menuToggle.getAttribute('aria-expanded') === 'true') {
       closeMenu();
       menuToggle.focus();
     }
   });
-  matchMedia('(max-width: 900px)').addEventListener('change', closeMenu);
+  matchMedia('(max-width: 1024px)').addEventListener('change', closeMenu);
   header.setAttribute('data-menu-ready', '');
 }

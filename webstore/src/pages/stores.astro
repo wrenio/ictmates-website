@@ -1,0 +1,138 @@
+---
+import GuidesLayout from '../layouts/GuidesLayout.astro';
+import StoreGrid from '../components/StoreGrid.astro';
+import { stores } from '../data/stores';
+
+const categories = [...new Set(stores.map(store => store.category))].sort();
+---
+<GuidesLayout
+  title="Store Directory — Online Stores in Pakistan"
+  description="Discover online stores built with WebStore.pk. Search by store name or domain, browse by category and visit each business directly."
+  path="/stores/"
+>
+  <div class="wrap directory">
+    <header class="guide-heading">
+      <div class="eyebrow">STORE DIRECTORY</div>
+      <h1>Explore <em>webstores</em></h1>
+      <p class="intro">Discover businesses using WebStore.pk and visit their online stores.</p>
+    </header>
+    <div class="filters" role="search" aria-label="Find a store" hidden>
+      <label>Search stores
+        <input id="store-search" type="search" placeholder="Store name or domain" />
+      </label>
+      <label>Category
+        <select id="store-category">
+          <option value="">All categories</option>
+          {categories.map(category => <option>{category}</option>)}
+        </select>
+      </label>
+      <label>Sort by
+        <select id="store-sort">
+          <option value="featured">Featured first</option>
+          <option value="recent">Recently added</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </label>
+    </div>
+    <div class="results">
+      <p id="store-count" role="status" tabindex="-1">{stores.length} {stores.length === 1 ? 'store' : 'stores'}</p>
+      <button id="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+    <StoreGrid stores={stores} heading="h2" />
+    <nav class="pagination" aria-label="Store pages" hidden>
+      <button type="button" id="previous-page">← Previous</button>
+      <span></span>
+      <button type="button" id="next-page">Next →</button>
+    </nav>
+    <p class="practice-note">Want to build your own online store? <a href="https://demo.webstore.pk/" target="_blank" rel="noopener noreferrer">Try a free demo ↗︎</a></p>
+  </div>
+</GuidesLayout>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const search = document.querySelector<HTMLInputElement>('#store-search')!;
+  const category = document.querySelector<HTMLSelectElement>('#store-category')!;
+  const sort = document.querySelector<HTMLSelectElement>('#store-sort')!;
+  const reset = document.querySelector<HTMLButtonElement>('#clear-filters')!;
+  const status = document.querySelector<HTMLElement>('#store-count')!;
+  const grid = document.querySelector<HTMLUListElement>('.store-grid')!;
+  const cards = Array.from(grid.querySelectorAll('li'));
+  const pagination = document.querySelector<HTMLElement>('.pagination')!;
+  const previous = document.querySelector<HTMLButtonElement>('#previous-page')!;
+  const next = document.querySelector<HTMLButtonElement>('#next-page')!;
+  const pageSize = 12;
+  let page = 1;
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const matches = cards.filter(({ dataset }) =>
+      (!category.value || dataset.category === category.value) &&
+      [dataset.name, dataset.domain].some(value => value?.toLowerCase().includes(query))
+    );
+    if (sort.value === 'name') {
+      matches.sort((a, b) => a.dataset.name!.localeCompare(b.dataset.name!));
+    } else if (sort.value === 'recent') {
+      matches.sort((a, b) => b.dataset.added!.localeCompare(a.dataset.added!));
+    }
+
+    const count = matches.length;
+    const pages = Math.ceil(count / pageSize);
+    const start = (page - 1) * pageSize;
+    grid.replaceChildren(...matches.slice(start, start + pageSize));
+    status.textContent = count === 0 ? 'No stores found. Try another name or category.'
+      : pages > 1 ? `${start + 1}–${Math.min(start + pageSize, count)} of ${count} stores`
+      : count === 1 ? '1 store' : `${count} stores`;
+    reset.hidden = !query && !category.value;
+    pagination.hidden = pages <= 1;
+    pagination.querySelector('span')!.textContent = `Page ${page} of ${pages}`;
+    previous.disabled = page === 1;
+    next.disabled = page >= pages;
+  }
+
+  function changePage(offset: number) {
+    page += offset;
+    render();
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: 'start' });
+  }
+
+  filters.addEventListener('input', () => { page = 1; render(); });
+  reset.addEventListener('click', () => {
+    search.value = category.value = '';
+    page = 1;
+    render();
+    search.focus();
+  });
+  previous.addEventListener('click', () => changePage(-1));
+  next.addEventListener('click', () => changePage(1));
+  render();
+  filters.hidden = false;
+</script>
+
+<style>
+  .guide-heading { padding-block:clamp(36px,5vw,68px) 28px; }
+  .guide-heading .eyebrow { margin-bottom:12px; }
+  .guide-heading h1 { margin-bottom:14px; }
+  .guide-heading .intro { margin:0; }
+  .filters:not([hidden]) { display:grid; grid-template-columns:2fr 1.15fr 1fr; gap:16px; }
+  label { font-size:14px; font-weight:600; min-width:0; }
+  input,select,.pagination button { background:white; color:var(--ink); border:1px solid #a7bbc6; border-radius:8px; padding:10px 12px; min-height:46px; }
+  input,select { display:block; font:inherit; font-size:16px; font-weight:400; margin-top:5px; width:100%; }
+  button { font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  :is(input,select,button):focus-visible { outline:3px solid #bf670e; outline-offset:3px; }
+  .results,.pagination:not([hidden]) { display:flex; gap:16px; align-items:center; justify-content:space-between; min-height:60px; font-size:14px; }
+  .results p { margin:0; }
+  #clear-filters { background:none; border:none; color:var(--teal); min-height:44px; padding:0; text-decoration:underline; white-space:nowrap; }
+  .pagination { margin-top:24px; }
+  .practice-note { margin:40px 0 0; text-align:center; }
+  @media(max-width:800px) {
+    .filters:not([hidden]) { grid-template-columns:1fr 1fr; gap:12px; }
+    label:first-child { grid-column:1/-1; }
+  }
+  @media(max-width:520px) {
+    .filters:not([hidden]) { grid-template-columns:1fr; }
+    .pagination:not([hidden]) { gap:6px; font-size:13px; }
+    .pagination button { padding:8px; font-size:13px; }
+  }
+</style>

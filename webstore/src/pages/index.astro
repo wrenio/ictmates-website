@@ -48,7 +48,13 @@ const faqs = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webstore.pk/" />
-    <SocialShareMeta />
+    <SocialShareMeta image={{
+      url: new URL('/webstore-og-image-01.png', Astro.site).href,
+      type: 'image/png',
+      width: 1731,
+      height: 909,
+      alt: 'WebStore.pk on a laptop and phone. Your own online store for Rs. 3,000 per month, with hosting included and 0% commission.',
+    }} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

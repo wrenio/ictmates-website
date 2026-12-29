@@ -4,6 +4,8 @@ import GoogleTagManager from '../components/GoogleTagManager.astro';
 import SocialShareMeta from '../components/SocialShareMeta.astro';
 import '../styles/global.css';
 import '../styles/webstore.css';
+const title = 'Ecommerce Reseller and Affiliate Programme in Pakistan | WebStore.pk';
+const description = 'Apply to become a Webstore.pk reseller or affiliate. Approved partners earn 15% recurring commission on eligible subscription payments.';
 const turnstileKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '').trim();
 const commissionSummary = 'Approved resellers and affiliates earn 15% recurring commission on eligible subscription payments from stores they refer. Resellers earn on eligible renewals while the referral remains eligible. Affiliates earn during the first 12 months.';
 const faqs = [
@@ -28,12 +30,22 @@ const faqs = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/fonts/dm-sans-latin-v17.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin-v23.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Ecommerce Reseller and Affiliate Programme in Pakistan | WebStore.pk</title>
-    <meta name="description" content="Apply to become a Webstore.pk reseller or affiliate. Approved partners earn 15% recurring commission on eligible subscription payments." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href="https://webstore.pk/partners/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="theme-color" content="#101b8e" />
-    <SocialShareMeta />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://webstore.pk/partners/" />
+    <SocialShareMeta image={{
+      url: new URL('/webstore-og-partner.png', Astro.site).href,
+      type: 'image/png',
+      width: 1731,
+      height: 909,
+      alt: 'WebStore.pk resellers and affiliates earn 15% recurring commission on eligible subscription payments.',
+    }} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

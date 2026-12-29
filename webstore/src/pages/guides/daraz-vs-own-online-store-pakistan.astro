@@ -1,15 +1,18 @@
 ---
 import GuidesLayout from '../../layouts/GuidesLayout.astro';
+import { channelExample, compareChannels } from '../../scripts/daraz-comparison';
 
 const path = '/guides/daraz-vs-own-online-store-pakistan/';
 const title = 'Daraz vs Your Own Online Store in Pakistan';
-const description = 'Compare selling on Daraz with running your own online store in Pakistan. See how buyers find you and use a 20-order example to work out your costs per sale.';
+const description = 'Compare Daraz with your own online store in Pakistan. Use the PKR calculator to see how many orders could cover your monthly store fee.';
+const example = compareChannels(channelExample);
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
   description,
   inLanguage: 'en-PK',
+  dateModified: '2026-12-24',
   mainEntityOfPage: new URL(path, Astro.site).href,
   author: { '@type': 'Organization', name: 'ICT Mates', url: 'https://ictmates.com/' },
   publisher: { '@type': 'Organization', name: 'WebStore.pk', url: Astro.site?.href },
@@ -20,13 +23,14 @@ const article = {
     <header class="guide-heading">
       <a class="text-link guide-back" href="/guides/">← All guides</a>
       <h1>Daraz vs your own online store in Pakistan</h1>
-      <p class="guide-byline">By ICT Mates</p>
+      <p class="guide-byline">By ICT Mates · Updated <time datetime="2026-12-24">24 December 2026</time></p>
       <p class="intro">Daraz gives your products a place in a marketplace where people already shop. Your own website gives you control over how you present your products, with the work of bringing shoppers to the site. Start with the channel you can run reliably. Test both if you can keep stock and orders accurate across them.</p>
     </header>
 
     <nav class="guide-contents" aria-label="In this guide">
       <a href="#compare">Compare the channels</a>
       <a href="#costs">Worked example</a>
+      <a href="#calculator">Break-even calculator</a>
       <a href="#test">Test your first products</a>
     </nav>
 
@@ -53,6 +57,57 @@ const article = {
       <p>For a fair comparison, divide the store’s monthly fee by the orders customers keep. At 20 retained orders, a <a href="/pricing/">Rs. 3,000 monthly WebStore.pk plan</a> costs Rs. 150 per order before any other charges. Repeat the calculation with your own quote and order count. <a href="/why-wrenio/#comparison">Compare Shopify, WooCommerce and WebStore.pk</a>.</p>
     </section>
 
+    <section class="guide-section" id="calculator" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Daraz vs your own store · Break-even calculator</h2>
+      <p>How many orders would cover your store subscription? Compare the same product at the same price and order volume. Count only paid orders the customer keeps.</p>
+      <p>The example uses the <a href="/pricing/">Rs. 3,000 monthly WebStore.pk plan</a>. <strong>Rs. 500 and Rs. 300 are sample costs per order.</strong> Use your own fees, net shipping, advertising and failed delivery costs. Exclude the monthly fee from both per-order figures.</p>
+      <div class="calculator-grid">
+        <form class="cost-form" id="channel-form" autocomplete="off" hidden>
+          <fieldset aria-describedby="channel-help">
+            <legend>Monthly figures</legend>
+            <p id="channel-help">Enter whole numbers. Subtract any fixed monthly Daraz fees from your store’s fixed monthly costs. Use this tool when the difference is zero or more.</p>
+            <div class="cost-fields">
+              <label>Orders kept per month
+                <input name="orders" type="number" inputmode="numeric" min="0" max="1000000" step="1" value={channelExample.orders} required />
+              </label>
+              <label>Extra fixed store cost per month (PKR)
+                <input name="fixed" type="number" inputmode="numeric" min="0" max="100000000" step="1" value={channelExample.fixed} required />
+              </label>
+              <label>Daraz cost per kept order (PKR)
+                <input name="daraz" type="number" inputmode="numeric" min="0" max="10000000" step="1" value={channelExample.daraz} required />
+              </label>
+              <label>Own store cost per kept order (PKR)
+                <input name="store" type="number" inputmode="numeric" min="0" max="10000000" step="1" value={channelExample.store} required />
+              </label>
+            </div>
+          </fieldset>
+          <div class="cost-actions">
+            <button type="submit" class="button">Compare costs</button>
+            <button type="reset" class="guide-link-button">Reset to example</button>
+          </div>
+        </form>
+
+        <aside class="cost-result" aria-labelledby="channel-title">
+          <h3 id="channel-title" tabindex="-1">Monthly comparison</h3>
+          <div role="status" aria-atomic="true">
+            <p class="cost-feedback" id="channel-feedback"></p>
+            <div id="channel-results">
+              <strong id="channel-summary">{example.summary}</strong>
+              <dl>
+                <div><dt>Daraz</dt><dd id="channel-daraz">{example.daraz}</dd></div>
+                <div><dt>Own store</dt><dd id="channel-store">{example.store}</dd></div>
+              </dl>
+              <p class="cost-note" id="channel-threshold">{example.threshold}</p>
+            </div>
+          </div>
+          <noscript><p>These figures use the 20-order example. Enable JavaScript to compare your own costs.</p></noscript>
+          <a class="text-link" href="/#contact">Ask for a store walkthrough</a>
+        </aside>
+      </div>
+      <p class="guide-related">For each channel, use a month with at least one kept order. Subtract the delivery charges you collected from your shipping expenses. Add the other costs that vary with sales, then divide by the number of orders customers kept. Leave out costs that are the same on both channels.</p>
+      <p>If your store costs less per order, divide the extra monthly fee by that saving and round up to a whole order. This compares channel costs only. Sales volume can change when you switch channels.</p>
+    </section>
+
     <section class="guide-section" id="test">
       <h2>Test a small catalogue before committing to both</h2>
       <ol class="guide-checklist">
@@ -67,3 +122,48 @@ const article = {
     </section>
   </article>
 </GuidesLayout>
+
+<style>
+  #channel-title { font-size: 21px; margin-bottom: 12px; }
+  #channel-summary { display: block; color: var(--green); font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; }
+  #channel-threshold { color: var(--ink); }
+  #channel-form .button:focus-visible { outline: 3px solid #bf670e; outline-offset: 3px; }
+</style>
+
+<script>
+  import { calculatorTracker } from '../../scripts/analytics';
+  import { channelExample, compareChannels } from '../../scripts/daraz-comparison';
+
+  const form = document.querySelector<HTMLFormElement>('#channel-form')!;
+  const fields = Array.from(form.querySelectorAll('input'));
+  const results = document.getElementById('channel-results')!;
+  const feedback = document.getElementById('channel-feedback')!;
+  const read = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).valueAsNumber;
+  const recordUse = calculatorTracker(form, 'daraz_comparison');
+
+  function showResult(values: typeof channelExample) {
+    const result = compareChannels(values);
+    for (const [field, text] of Object.entries(result)) {
+      document.getElementById(`channel-${field}`)!.textContent = text;
+    }
+    results.hidden = false;
+    feedback.textContent = '';
+  }
+
+  form.addEventListener('input', () => {
+    results.hidden = true;
+    feedback.textContent = fields.every(field => field.validity.valid)
+      ? 'Select Compare costs to update your estimate.'
+      : 'Enter a whole number in each field within the allowed range.';
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    showResult({ orders: read('orders'), fixed: read('fixed'), daraz: read('daraz'), store: read('store') });
+    document.getElementById('channel-title')!.focus();
+    recordUse();
+  });
+  form.addEventListener('reset', () => {
+    showResult(channelExample);
+  });
+  form.hidden = false;
+</script>

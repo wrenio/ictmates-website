@@ -26,9 +26,13 @@ The [Shopify Pakistan pricing page](https://www.shopify.com/pk/pricing) listed t
 - **Monthly billing** costs USD 25 per month, about PKR 7,000 each month or PKR 84,000 over 12 payments.
 - **Annual billing** costs USD 228 upfront, about PKR 63,840 for the year. The advertised USD 19 per month is the monthly equivalent.
 
-Use your bank’s conversion rate and check any extra charges. Add your domain, paid apps and payment fees to the [first-year store budget](/guides/online-store-cost-pakistan/). If you’re still deciding what to sell, start with [how to sell your first product in Pakistan](/guides/start-online-business-pakistan/).
+Use your bank’s conversion rate and check any extra charges. Add your domain, paid apps and payment fees to the [first-year store budget](/guides/online-store-cost-pakistan/).
+
+Before paying for a year upfront, [compare Shopify, WooCommerce and WebStore.pk](/why-wrenio/#comparison) on hosting, payment fees and support in Pakistan.
 
 <h2 id="start">How to create a Shopify store in Pakistan</h2>
+
+If you’re still deciding what to sell, start with [how to sell your first product in Pakistan](/guides/start-online-business-pakistan/).
 
 Enter your actual business location and contact details during Shopify setup. For a domestic launch, check that your intended store currency is Pakistani rupees before entering prices and taking the first order. In Shopify admin, review **Settings → General → Store defaults**. A display conversion in your theme doesn't change the currency collected at checkout. [Shopify business settings](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings)
 
@@ -55,4 +59,4 @@ Connect the name in Shopify and use the DNS values shown in the admin. Keep emai
 - For manual COD, verify that the order arrives with the amount due and the correct variant. Confirm how cancellations release stock and how dispatch and payout are recorded.
 - Switch any test payment settings back to production and do a final logged-out storefront check before sharing the link. [Shopify launch checklist](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-prepare-for-launch)
 
-If you're still choosing a platform, see the [Shopify, WooCommerce and WebStore.pk comparison](/why-wrenio/). For a parallel WordPress option, read the [WooCommerce setup guide](/guides/woocommerce-webshop-setup-pakistan/).
+Already using WordPress? See the [WooCommerce setup guide](/guides/woocommerce-webshop-setup-pakistan/).

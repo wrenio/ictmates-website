@@ -101,7 +101,10 @@ const groups: { title: string; help: string; fields: { name: string; label: stri
 </GuidesLayout>
 
 <script>
+  import { calculatorTracker } from '../../scripts/analytics';
+
   const form = document.querySelector<HTMLFormElement>('#selling-price-form')!;
+  const recordUse = calculatorTracker(form, 'selling_price');
   const feedback = document.querySelector<HTMLElement>('#price-feedback')!;
   const resultTitle = document.querySelector<HTMLElement>('#price-result-title')!;
   const resultList = document.querySelector<HTMLElement>('#price-results')!;
@@ -164,11 +167,12 @@ const groups: { title: string; help: string; fields: { name: string; label: stri
     feedback.textContent = targetPrice === null
       ? 'Enter a fee and target margin that add up to less than 100%.'
       : announce ? `Estimate updated. Target list price ${results['target-price']}. Break-even list price ${results['break-even-list']}.` : '';
+    return targetPrice !== null;
   }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    calculate();
+    if (calculate()) recordUse();
     resultTitle.focus();
   });
   form.addEventListener('input', () => {

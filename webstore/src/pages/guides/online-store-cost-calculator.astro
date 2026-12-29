@@ -107,13 +107,17 @@ const costGroups: { title: string; help: string; fields: CostField[] }[] = [
       <p>For subscription and domain options, see <a href="/pricing/">WebStore.pk plans and pricing</a>.</p>
       <p>Before estimating checkout fees, use the <a href="/guides/ecommerce-payments-pakistan/">Pakistan ecommerce payments guide</a> to compare provider quotes.</p>
       <p>To work out what to charge for one product, use the <a href="/guides/selling-price-calculator-pkr/">PKR selling price calculator</a>.</p>
+      <p>Already selling on Daraz? <a href="/guides/daraz-vs-own-online-store-pakistan/#calculator">Check how many orders would cover your store subscription</a> using your actual selling costs.</p>
       <p>Share or cite this tool at <a id="calculator-link" href={shareUrl}>webstore.pk{path}</a>.</p>
     </section>
   </div>
 </GuidesLayout>
 
 <script>
+  import { calculatorTracker } from '../../scripts/analytics';
+
   const form = document.querySelector<HTMLFormElement>('#cost-form')!;
+  const recordUse = calculatorTracker(form, 'store_cost');
   const costFeedback = document.querySelector<HTMLElement>('#cost-feedback')!;
   const money = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 2 });
   const format = (amount: number) => `PKR ${money.format(amount)}`;
@@ -146,11 +150,12 @@ const costGroups: { title: string; help: string; fields: CostField[] }[] = [
       document.getElementById(id)!.textContent = format(amount);
     }
     costFeedback.textContent = `Estimate updated. First year ${format(total)}. Average per month ${format(total / 12)}.`;
+    return true;
   }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    calculate();
+    if (calculate()) recordUse();
   });
   form.addEventListener('reset', () => requestAnimationFrame(calculate));
   document.querySelector<HTMLButtonElement>('#load-example')!.addEventListener('click', () => {

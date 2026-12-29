@@ -22,6 +22,8 @@ Suppose you live in Lahore and want to sell cotton tote bags to university stude
 
 Show the photos, price and delivery charge to a few potential buyers. Ask which colour they would order and when they need it. If three people ask whether the bag has a zip, check what a zipped version would cost before you place a larger order. If nobody wants the bag at your price, you still have time to change the offer.
 
+If a student wants their name printed on the bag, [confirm the design and dispatch date](/guides/made-to-order-online-pakistan/#approval) before you start printing. Keep the approved spelling with the order.
+
 <h2 id="budget">How much money do you need to get started?</h2>
 
 Work out what you need to pay before the first customer’s money reaches you. Here is an example for ten bags, using your own phone for photos and taking orders through WhatsApp. Stock, packing and courier figures are illustrative. Substitute your supplier and courier quotes.
@@ -37,7 +39,7 @@ If you open a store on [WebStore.pk’s monthly plan](/pricing/) from day one, a
 <h2 id="store">Where should you sell products online in Pakistan?</h2>
 
 - **WhatsApp and Instagram** work well for testing a small range with people who already follow you. Keep one order list so a bag sold in a chat comes out of your available stock.
-- **A marketplace such as Daraz** lets shoppers find your products while browsing other listings. Check the fees for your category and [compare the amount you keep on each sale](/guides/daraz-vs-own-online-store-pakistan/).
+- **A marketplace such as Daraz** lets shoppers find your products while browsing other listings. Check the fees for your category, then [compare Daraz and store costs at your order volume](/guides/daraz-vs-own-online-store-pakistan/#calculator).
 - **Your own online store** gives shoppers a link where they can see current options, choose a product and place an order. [Compare Shopify, WooCommerce and WebStore.pk](/why-wrenio/) on cost, hosting and who will handle updates.
 
 Start with one clear listing. For example, a shopper who sees your photo could read this before sending a message or adding the bag to their cart.

@@ -1,3 +1,5 @@
+import { trackEvent } from './analytics.ts';
+
 type Turnstile = {
   render: (container: HTMLElement, options: Record<string, unknown>) => string;
   reset: (id: string) => void;
@@ -100,6 +102,7 @@ export function setupEnquiryEmail(form: HTMLFormElement, button: HTMLButtonEleme
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
       status.textContent = 'Thank you. Your enquiry has been sent by email to ICT Mates. We’ll contact you using the details you provided.';
+      if (kind === 'store' || kind === 'partner') trackEvent('generate_lead', { enquiry_type: kind });
     } catch {
       status.textContent = 'We couldn’t confirm email delivery. Your details are still here. Please try again later or use WhatsApp instead.';
     } finally {

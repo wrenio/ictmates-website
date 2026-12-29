@@ -25,6 +25,8 @@ For example, suppose a seller sets aside **PKR 30,000** for the first year. [PKN
 
 This is a sample spending limit. Use actual quotes in the [PKR cost calculator](/guides/online-store-cost-calculator/). Set the store subscription to zero for the free plugin, enter hosting separately and include payment processing and delivery in your [first-year budget](/guides/online-store-cost-pakistan/).
 
+Once you have a hosting quote, [compare WooCommerce with Shopify and WebStore.pk](/why-wrenio/#comparison). Include the time or money you’ll spend keeping WordPress and its plugins up to date.
+
 <h2 id="hosting">Choose WooCommerce hosting and prepare WordPress</h2>
 
 Check the host’s plan against the [WooCommerce server recommendations](https://woocommerce.com/document/server-requirements/). Ask whether the price includes HTTPS, automated backups and a staging site where you can test changes privately. Confirm you can restore both the store database and uploaded files. Agree who will test the site after each theme or plugin update.
@@ -55,4 +57,4 @@ For example, a Lahore seller could test one eligible local address, one address 
 
 Use staging with test payment credentials and pause external fulfilment or email delivery for test orders as needed. Place an order as a guest on a phone. Confirm totals in PKR, emails, inventory, order status and cancellation behaviour. Save a restore point, then check on the production URL that HTTPS works, the shop is public, and customer checkout settings are using the intended credentials. Recheck after each major plugin upgrade. [WooCommerce test order guidance](https://woocommerce.com/document/managing-orders/testing-orders/)
 
-See the [online store launch checklist](/guides/online-store-launch-checklist/), [Shopify setup walkthrough](/guides/shopify-store-setup-pakistan/) and [platform comparison](/why-wrenio/).
+See the [online store launch checklist](/guides/online-store-launch-checklist/) or the [Shopify setup walkthrough](/guides/shopify-store-setup-pakistan/).

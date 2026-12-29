@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setupEnquiryEmail } from '../webstore/src/scripts/enquiry-email.ts';
+import { rememberEntry } from '../webstore/src/scripts/analytics.ts';
 
 // Exercise delivery decisions independently of third-party services and real inboxes.
 test('email requires verification, handles API rejection, and consumes tokens once', async () => {
@@ -15,7 +16,11 @@ test('email requires verification, handles API rejection, and consumes tokens on
     dataset: { captchaKey: 'public-site-key', enquiryKind: 'store' },
     querySelector: selector => selector === '[data-captcha]' ? container : captchaStatus,
   };
-  globalThis.window = { setTimeout, clearTimeout, turnstile: {
+  const events = [];
+  const session = new Map();
+  globalThis.window = { setTimeout, clearTimeout, location: new URL('https://webstore.pk/'),
+    sessionStorage: { getItem: key => session.get(key), setItem: (key, value) => session.set(key, value) },
+    gtag: (...event) => events.push(event), turnstile: {
     render: (_container, options) => { callbacks = options; renderCount++; return 'widget'; },
     reset: () => { resetCount++; },
     remove: () => { removeCount++; },
@@ -32,6 +37,9 @@ test('email requires verification, handles API rejection, and consumes tokens on
     return { ok: true, json: async () => ({ success: true }) };
   };
   try {
+    rememberEntry('/guides/woocommerce-webshop-setup-pakistan/');
+    document.referrer = 'https://webstore.pk/guides/woocommerce-webshop-setup-pakistan/';
+    rememberEntry('/');
     const send = setupEnquiryEmail(form, button, status);
     assert.equal(callbacks.size, 'compact');
     assert.equal(callbacks.action, 'store');
@@ -65,6 +73,9 @@ test('email requires verification, handles API rejection, and consumes tokens on
     assert.equal(requests[0].website, '');
     assert.equal(requests[0].email, '', 'Optional email remains optional');
     assert.match(status.textContent, /Thank you/);
+    assert.deepEqual(events, [['event', 'generate_lead', {
+      enquiry_type: 'store', entry_path: '/guides/woocommerce-webshop-setup-pakistan/', send_to: 'G-QCFERCC3L6',
+    }]]);
     assert.ok(resetCount > 0);
     await send('message', 'Store');
     assert.equal(requests.length, 1, 'Consumed token is not reused');
@@ -91,6 +102,13 @@ test('email requires verification, handles API rejection, and consumes tokens on
     assert.match(status.textContent, /complete the spam-protection check/);
     script.onerror();
     assert.match(captchaStatus.textContent, /unavailable/);
+    assert.equal(events.length, 1, 'No additional leads from rejected, expired or duplicate submissions');
+    const partner = setupEnquiryEmail({ ...form, dataset: { captchaKey: 'key', enquiryKind: 'partner' } }, button, status);
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ success: true }) });
+    callbacks.callback('partner-token');
+    await partner();
+    assert.equal(events.length, 2);
+    assert.equal(events[1][2].enquiry_type, 'partner');
     assert.equal(setupEnquiryEmail({ ...form, dataset: {} }, button, status) instanceof Function, true);
     assert.equal(button.disabled, true, 'Missing configuration disables email');
   } finally {
